@@ -1,0 +1,34 @@
+{
+ "title": "Osiągi",
+ "about": "Masa, ciąg i obroty wybranej wersji",
+ "show": "model",
+ "format": "4.160",
+ "headline": "Ciąg do masy {round(40 * thrust / (all.mass * gravity)) / 10}",
+ "note": "Szacunek dla wersji ustawionej w edytorze: karbon, bazalt albo druk.",
+ "let": {
+  "d": "main.prop_d",
+  "hover": "sqrt(all.mass * gravity / 4 / (0.13 * 1.2 kg/m3 * d^4))"
+ },
+ "rows": [
+  {
+   "name": "Szczytowy ciąg silnika",
+   "slider": "thrust",
+   "range": [
+    "15 N",
+    "90 N"
+   ],
+   "start": "45 N",
+   "step": "1 N",
+   "shownAs": "force"
+  },
+  {
+   "name": "Masa z baterią",
+   "value": "{all.mass as mass}"
+  },
+  {
+   "name": "Obroty w zawisie",
+   "value": "{round(hover * 1 min / 10) * 10} obr./min",
+   "note": "Zakłada współczynnik ciągu śmigła 0,13."
+  }
+ ]
+}

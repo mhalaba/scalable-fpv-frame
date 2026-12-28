@@ -1,0 +1,20 @@
+partdown 3
+part "Kamera FPV" {
+  mass 12 g
+  color "#24272b"
+  bought
+  designation "Kamera FPV micro 19 x 19 mm"
+  param w = 19 mm in 14..20 mm "Szerokość"
+  // rough: typowa kamera micro, sprawdź rozstaw śrub M2 swojego modelu
+  sketch plan on xz(-w / 2) { outline = rect(w - 0.1 mm, w - 0.1 mm, corner: 1.5 mm) }
+  body = extrude(plan, w - 0.1 mm)
+  sketch barrel_plan on body.front { ring = circle(d: 14 mm) }
+  barrel = extrude(barrel_plan, 7 mm)
+  sketch lens_plan on barrel.end { ring = circle(d: 12 mm) }
+  lens = extrude(lens_plan, 2.5 mm)
+  glass = fillet(edges(lens.end, lens.sides), 2 mm)
+  side_screws = hole(body.right, at: [[0, 0], [7 mm, 0]], d: 2 mm, depth: 3 mm)
+  side_screws_left = hole(body.left, at: [[0, 0], [-7 mm, 0]], d: 2 mm, depth: 3 mm)
+  color lens.end "#3d6d9e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

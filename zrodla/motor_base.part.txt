@@ -1,0 +1,22 @@
+partdown 3
+part "Silnik, stojan" {
+  mass 55 g
+  color "#a6672c"
+  bought
+  designation "Silnik klasy {od:mm} mm, śruby na okręgu {pcd:mm} mm"
+  param od = 38 mm in 34..60 mm "Średnica silnika"
+  param h = 34 mm in 28..46 mm "Wysokość do śmigła"
+  param pcd = 19 mm in 16..30 mm "Średnica rozstawu śrub"
+  param screw = 3 mm in 3..4 mm "Gwint śrub"
+  // rough: typowy silnik bezszczotkowy, sprawdź rysunek swojego modelu
+  sketch base_plan on xy { disc = circle(d: pcd + 13 mm) }
+  foot = extrude(base_plan, 4.5 mm)
+  sketch tube_plan on foot.top { ring = circle(d: 14 mm) }
+  tube = extrude(tube_plan, h - 14.5 mm)
+  sketch coil_plan on xy(7 mm) { coils = spin(rect(od / 2 - 9 mm, 4.4 mm, corner: 1 mm, center: [od / 4 + 1 mm, 0]), count: 12) }
+  coils = extrude(coil_plan, h - 18 mm)
+  bore = hole(foot.bottom, at: [0, 0], d: 6.2 mm)
+  screws = hole(foot.bottom, at: ring(center: [0, 0], d: pcd, count: 4, start: 45 deg), d: screw, depth: 4.2 mm)
+  color foot.sides "#3a3e44"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

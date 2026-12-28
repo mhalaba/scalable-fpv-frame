@@ -1,0 +1,49 @@
+partdown 3
+part "Ramię, druk" {
+  // why: użytkownik chciał wersję do druku 10 cali; przekrój jest głębszy niż z karbonu, bo nylon jest wielokrotnie mniej sztywny
+  material "PA12-CF" (density: 1060 kg/m3)
+  color "#3d444d"
+  made by print(walls: 8, infill: 100)
+  param motor_r = 215 mm in 200..230 mm "Od środka ramy do osi silnika"
+  param root_t = 26 mm in 10..30 mm "Grubość nasady"
+  param rise = 33 mm in 20..40 mm "Wysokość przy korpusie"
+  param tail = 21 mm in 12..24 mm "Wysokość przy nóżce"
+  param seat_t = 12 mm in 8..14 mm "Grubość pod silnikiem"
+  param neck_w = 28 mm in 16..30 mm "Szerokość"
+  param root_h = 22 mm in 15..24 mm "Połowa szerokości nasady"
+  param bolt_r = 50 mm in 45..70 mm "Od środka do śrub M4"
+  param bolt_c = 7.5 mm in 6..14 mm "Śruby M4 od osi ramienia"
+  let tip = 0.2 mm
+  let root_end = bolt_r + 10 mm
+  let pad_r = 20 mm
+  // Obie nakrętki nóżki leżą w całości na płaskim.
+  let leg_r = motor_r - 52 mm
+
+  // Obrys z klinem w nasadzie, drukowany na płasko, więc włókna biegną wzdłuż ramienia.
+  sketch plan on xy {
+    blade = polygon([[tip, 0], [root_h + tip, -root_h], [root_end, -root_h], [root_end + 34 mm, -neck_w / 2], [motor_r, -neck_w / 2], [motor_r, neck_w / 2], [root_end + 34 mm, neck_w / 2], [root_end, root_h], [root_h + tip, root_h]])
+    pad = circle(r: pad_r, center: [motor_r, 0])
+    outline = round(blade + pad, 4 mm)
+  }
+  arm = extrude(plan, rise)
+  // Belka najwyższa przy korpusie, gdzie moment od silnika jest największy.
+  sketch side_view on xz {
+    keep_low = path([-10 mm, root_t], line([root_end + 6 mm, root_t]), line([root_end + 6 mm + rise - root_t, rise]), line([motor_r - pad_r - 2 mm - (tail - seat_t), tail]), line([motor_r - pad_r - 2 mm, seat_t]), line([motor_r + pad_r + 5 mm, seat_t]), line([motor_r + pad_r + 5 mm, rise + 5 mm]), line([-10 mm, rise + 5 mm]))
+  }
+  profile = cut(side_view, depth: 60 mm, both: true)
+  stack_hole = hole(place(origin: [21.567 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [0, 0], d: 3.4 mm)
+  // Dwie śruby M4 niosą moment od silnika.
+  root_bolts = hole(place(origin: [bolt_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [[0, -bolt_c], [0, bolt_c]], d: 4.4 mm)
+  motor_holes = hole(place(origin: [motor_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: ring(center: [0, 0], d: 19 mm, count: 4, start: 45 deg), d: 3.4 mm)
+  shaft_hole = hole(place(origin: [motor_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [0, 0], d: 8 mm)
+  // Otwory nóżki z płaskim gniazdem na nakrętkę.
+  leg_holes = hole(place(origin: [leg_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [[-16 mm, 0], [16 mm, 0]], d: 3.4 mm)
+  sketch spot_plan on xy(rise) { spots = repeat(circle(d: 8 mm), at: [[leg_r - 16 mm, 0], [leg_r + 16 mm, 0]]) }
+  spots = cut(spot_plan, depth: rise - tail)
+  frame print_bed = place(arm.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [motor_r, 0, seat_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_screws = axis(motor_holes, at: arm.bottom)
+  frame foot_seat = place(origin: [leg_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_nut = axis(leg_holes, at: spots.floor)
+}

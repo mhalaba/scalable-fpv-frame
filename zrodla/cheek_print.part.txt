@@ -1,0 +1,24 @@
+partdown 3
+part "Policzek kamery, druk" {
+  // why: użytkownik chciał też wersję do druku, tylko 10 cali; płyty są grubsze niż z laminatu
+  material "PA12-CF" (density: 1060 kg/m3)
+  color "#3d444d"
+  made by print(walls: 6, infill: 60)
+  param h = 30 mm in 25..40 mm "Wysokość między płytami"
+  param low_t = 3 mm in 2..8 mm "Płyta główna"
+  param top_t = 3 mm in 2..8 mm "Płyta górna"
+  param t = 3 mm in 2..4 mm "Grubość"
+
+  // Nos wystaje przed obiektyw i pierwszy przyjmuje uderzenie. Łukowa szczelina pozwala pochylić kamerę o 0 do 35 stopni.
+  sketch plan on yz {
+    body = polygon([[26 mm, 0.05 mm], [26 mm, h - 0.05 mm], [-9 mm, h - 0.05 mm], [-16 mm, h - 7 mm], [-16 mm, 9 mm], [-9 mm, 0.05 mm]], corner: 3 mm)
+    tab = rect(14 mm, h + low_t + top_t, center: [17 mm, (h + top_t - low_t) / 2])
+    pivot = circle(d: 2.2 mm, center: [10 mm, h / 2])
+    arc_slot = stroke([17 mm, h / 2], arc([10 mm + 7 mm * cos(35 deg), h / 2 - 7 mm * sin(35 deg)], center: [10 mm, h / 2], way: cw), width: 2.3 mm) + circle(d: 2.3 mm, center: [17 mm, h / 2]) + circle(d: 2.3 mm, center: [10 mm + 7 mm * cos(35 deg), h / 2 - 7 mm * sin(35 deg)])
+    reliefs = repeat(circle(d: 2.1 mm), at: [[9.4 mm, 0.7 mm], [24.6 mm, 0.7 mm], [9.4 mm, h - 0.7 mm], [24.6 mm, h - 0.7 mm]])
+    outline = body + tab - pivot - arc_slot - reliefs
+  }
+  cheek = extrude(plan, t)
+  frame print_bed = place(cheek.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

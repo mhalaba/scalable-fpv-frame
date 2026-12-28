@@ -1,0 +1,11 @@
+partdown 3
+part "Antena wideo" {
+  mass 9 g
+  color "#1f2226"
+  bought
+  designation "Antena RHCP do nadajnika wideo"
+  // rough: zastępczy kształt typowej anteny grzybkowej
+  sketch half on xz { outline = polygon([[0, -10 mm], [3.05 mm, -10 mm], [3.05 mm, 8 mm], [2 mm, 9 mm], [2 mm, 58 mm], [8 mm, 60 mm], [8 mm, 73 mm], [6.5 mm, 76 mm], [0, 76 mm]]) }
+  antenna = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

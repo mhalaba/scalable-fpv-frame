@@ -1,0 +1,31 @@
+partdown 3
+part "Nóżka" {
+  material "PETG"
+  color "#e8632c"
+  made by print(walls: 8, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: użytkownik chciał dłuższe nóżki
+  param h = 60 mm in 25..160 mm "Długość"
+  param t = 18 mm in 12..24 mm "Grubość"
+  param bolt_x = 16 mm in 14..26 mm "Śruby od środka"
+  param top_w = 19 mm in 17..28 mm "Szerokość przy ramieniu"
+  param toe_w = 14 mm in 11..18 mm "Szerokość przy ziemi"
+  param flange_t = 6 mm in 5..10 mm "Grubość stopki"
+  // Dół nóżki kończy się przed osią śruby, żeby zmieścił się łeb i klucz.
+  let rake = bolt_x - 3.4 mm - toe_w / 2
+
+  // Płaska nóżka drukowana na boku, więc warstwy biegną wzdłuż niej. Pochylona na zewnątrz dla szerszego rozstawu.
+  sketch side_view on xz(-t / 2) {
+    flange = rect(2 * bolt_x + 13 mm, flange_t, center: [0, -flange_t / 2], corner: 1.5 mm)
+    blade = polygon([[-top_w / 2, -1 mm], [top_w / 2, -1 mm], [rake + toe_w / 2, -h], [rake - toe_w / 2, -h]], corner: [0.5 mm, 0.5 mm, 3 mm, 3 mm])
+    outline = flange + blade
+  }
+  leg = extrude(side_view, t)
+  // Dwie śruby M3 blokują obrót nóżki.
+  bolts = hole(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), at: [[-bolt_x, 0], [bolt_x, 0]], d: 3.4 mm)
+  // Zaokrąglenie wzmacnia przejście stopy w nóżkę.
+  root = fillet(edges(leg.side(flange.bottom), leg.sides, concave), 2.5 mm)
+  frame print_bed = place(leg.back, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = spin(place(origin: [bolt_x, 0, -flange_t], z: [0, 0, -1], x: [1, 0, 0]), count: 2, about: z)
+}

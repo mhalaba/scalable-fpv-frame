@@ -1,0 +1,14 @@
+partdown 3
+part "Nadajnik wideo" {
+  mass 28 g
+  color "#7d8790"
+  bought
+  designation "Nadajnik wideo, rozstaw 20 x 20 mm, M2"
+  // rough: typowy nadajnik z radiatorem
+  sketch plan on xy { outline = rect(32 mm, 32 mm, corner: 2 mm) }
+  body = extrude(plan, 12 mm)
+  sketch fins_plan on body.top { gaps = repeat(rect(1.8 mm, 34 mm), at: row(from: [-12 mm, 0], to: [12 mm, 0], count: 7)) }
+  fins = cut(fins_plan, depth: 5 mm)
+  screws = hole(body.bottom, at: grid(center: [0, 0], count: [2, 2], step: [20 mm, 20 mm]), d: 2 mm, depth: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

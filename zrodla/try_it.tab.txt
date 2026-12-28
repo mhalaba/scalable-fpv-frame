@@ -1,0 +1,326 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "meadow"
+ },
+ "air": {},
+ "design": {
+  "at": [
+   0,
+   0,
+   "2 mm - all.zmin"
+  ]
+ },
+ "props": {
+  "gate1": {
+   "at": [
+    "0 m",
+    "-5 m",
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-900 mm",
+       0,
+       0
+      ],
+      [
+       "-900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       0
+      ]
+     ],
+     "d": "90 mm",
+     "color": "#ff7a1a",
+     "material": "foam"
+    },
+    {
+     "box": [
+      "1.8 m",
+      "20 mm",
+      "260 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2.08 m"
+     ],
+     "color": "#1f6feb",
+     "material": "polyester"
+    }
+   ]
+  },
+  "gate2": {
+   "at": [
+    "-1.2 m",
+    "-10 m",
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-900 mm",
+       0,
+       0
+      ],
+      [
+       "-900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       0
+      ]
+     ],
+     "d": "90 mm",
+     "color": "#ff7a1a",
+     "material": "foam"
+    },
+    {
+     "box": [
+      "1.8 m",
+      "20 mm",
+      "260 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2.08 m"
+     ],
+     "color": "#1f6feb",
+     "material": "polyester"
+    }
+   ]
+  },
+  "gate3": {
+   "at": [
+    "0.6 m",
+    "-15 m",
+    0
+   ],
+   "shapes": [
+    {
+     "tube": [
+      [
+       "-900 mm",
+       0,
+       0
+      ],
+      [
+       "-900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       "1.9 m"
+      ],
+      [
+       "900 mm",
+       0,
+       0
+      ]
+     ],
+     "d": "90 mm",
+     "color": "#ff7a1a",
+     "material": "foam"
+    },
+    {
+     "box": [
+      "1.8 m",
+      "20 mm",
+      "260 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "2.08 m"
+     ],
+     "color": "#1f6feb",
+     "material": "polyester"
+    }
+   ]
+  }
+ },
+ "joints": {
+  "spin_1": {
+   "sound": "motor"
+  },
+  "spin_2": {
+   "sound": "motor"
+  },
+  "spin_3": {
+   "sound": "motor"
+  },
+  "spin_4": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "160 deg",
+   "8 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-150 mm",
+   "60 mm"
+  ],
+  "span": "max(1.5 m, 2.6 * all.xsize)"
+ },
+ "scenes": [
+  {
+   "title": "Tor z bramkami",
+   "duration": "15 s",
+   "inputs": [
+    "all.xsize <= 1.2 m"
+   ],
+   "expect": [
+    "travel of design over 15 m",
+    "design stays upright"
+   ],
+   "readouts": [
+    {
+     "name": "Prędkość",
+     "speed": "design"
+    },
+    {
+     "name": "Obroty śmigła",
+     "rpm": "spin_1"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "fly": [
+      0,
+      0,
+      "1 m"
+     ],
+     "spinSpeed": "12000 rpm",
+     "button": "Leć przez bramki"
+    },
+    {
+     "t": "2.2 s",
+     "for": "3 s",
+     "fly": [
+      "0 m",
+      "-5 m",
+      "1 m"
+     ],
+     "spinSpeed": "12000 rpm"
+    },
+    {
+     "t": "5.2 s",
+     "for": "3 s",
+     "fly": [
+      "-1.2 m",
+      "-10 m",
+      "1 m"
+     ],
+     "spinSpeed": "12000 rpm"
+    },
+    {
+     "t": "8.2 s",
+     "for": "3 s",
+     "fly": [
+      "0.6 m",
+      "-15 m",
+      "1 m"
+     ],
+     "spinSpeed": "12000 rpm"
+    },
+    {
+     "t": "11.2 s",
+     "for": "3 s",
+     "fly": [
+      "0.6 m",
+      "-19 m",
+      "1.8 m"
+     ],
+     "spinSpeed": "12000 rpm"
+    }
+   ]
+  },
+  {
+   "title": "Zawis",
+   "duration": "8 s",
+   "inputs": [
+    "all.xsize <= 1.2 m"
+   ],
+   "expect": [
+    "rise of design over 0.5 m",
+    "design stays upright"
+   ],
+   "sliders": [
+    {
+     "name": "Wysokość",
+     "id": "hh",
+     "range": [
+      "0.5 m",
+      "2.5 m"
+     ],
+     "value": "1 m",
+     "step": "0.1 m",
+     "shownAs": "length"
+    }
+   ],
+   "camera": {
+    "from": [
+     "35 deg",
+     "7 deg"
+    ]
+   },
+   "readouts": [
+    {
+     "name": "Wysokość",
+     "rise": "design"
+    },
+    {
+     "name": "Obroty śmigła",
+     "rpm": "spin_1"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "2 s",
+     "fly": [
+      0,
+      0,
+      "hh"
+     ],
+     "spinSpeed": "12000 rpm",
+     "button": "Wystartuj"
+    }
+   ]
+  }
+ ]
+}

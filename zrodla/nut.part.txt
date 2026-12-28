@@ -1,0 +1,16 @@
+partdown 3
+part "Nakrętka samohamowna" {
+  material "1018 steel"
+  color "#a3a8ae"
+  bought
+  designation "ISO 10511 M{d:mm}"
+  param d = 3 mm in 3..5 mm "Gwint"
+  let across = [5.5 mm, 7 mm, 8 mm][d / 1 mm - 3]
+  let h = [4 mm, 5 mm, 5 mm][d / 1 mm - 3]
+  sketch plan on xy { outline = ngon(6, across: across) }
+  hex = extrude(plan, h - 1 mm)
+  sketch collar_plan on hex.top { ring = circle(d: across - 0.6 mm) }
+  collar = extrude(collar_plan, 1 mm)
+  bore = hole(collar.top, at: [0, 0], d: d)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "Ramię" {
+  // why: użytkownik chciał dwie wersje, karbon i bazalt
+  param basalt: count = 0 in 0..1 "Laminat: 0 karbon, 1 bazalt"
+  // rough: sztywność i wytrzymałość karbonu; bazalt liczony jest osobno (22 GPa, 280 MPa)
+  material "Carbon fiber" (density: [1600 kg/m3, 1950 kg/m3][basalt], modulus: 50 GPa, yield: 350 MPa)
+  color "#2d3035"
+  made by cnc_router then drill
+  or made by waterjet then drill, material "Carbon fiber" (density: 1600 kg/m3, modulus: 50 GPa, yield: 350 MPa), warning "Strumień wody może rozwarstwić krawędzie, więc otwory trzeba wiercić osobno"
+  or made by cnc_router then drill, material "Basalt fiber laminate" (density: 1950 kg/m3, modulus: 22 GPa, yield: 280 MPa), warning "Bazalt jest cięższy i mniej sztywny, więc wymaga grubszych płyt"
+  param motor_r = 215 mm in 150..400 mm "Od środka ramy do osi silnika"
+  param t = 8 mm in 5..16 mm "Grubość ramienia"
+  param neck_w = 22 mm in 14..34 mm "Szerokość szyjki"
+  param root_h = 16.5 mm in 15..24 mm "Połowa szerokości nasady"
+  param bolt_r = 50 mm in 45..70 mm "Od środka do śrub M4"
+  param bolt_c = 7.5 mm in 6..14 mm "Śruby M4 od osi ramienia"
+  param pcd = 19 mm in 16..30 mm "Średnica rozstawu śrub silnika"
+  param motor_screw = 3.2 mm in 3.2..4.3 mm "Otwory śrub silnika"
+  param pad_d = 36 mm in 32..50 mm "Średnica tarczy pod silnik"
+  param foot_x = 16 mm in 14..26 mm "Śruby nóżki od jej środka"
+  let tip = 0.15 mm
+  let root_end = bolt_r + 10 mm
+
+  // Klin 90 stopni w nasadzie: cztery ramiona opierają się o siebie i przejmują uderzenie wzdłuż ramienia.
+  sketch plan on xy {
+    blade = polygon([[tip, 0], [root_h + tip, -root_h], [root_end, -root_h], [root_end + 34 mm, -neck_w / 2], [motor_r, -neck_w / 2], [motor_r, neck_w / 2], [root_end + 34 mm, neck_w / 2], [root_end, root_h], [root_h + tip, root_h]])
+    pad = circle(d: pad_d, center: [motor_r, 0])
+    outline = round(blade + pad, 4 mm)
+  }
+  arm = extrude(plan, t)
+  // Śruba stosu elektroniki przechodzi też przez ramię.
+  stack_hole = hole(arm.top, at: [21.567 mm, 0], d: 3.2 mm)
+  // Dwie śruby M4 niosą moment od silnika.
+  root_bolts = hole(arm.top, at: [[bolt_r, -bolt_c], [bolt_r, bolt_c]], d: 4.3 mm)
+  // Wzór śrub silnika, obrócony tak, by omijał szyjkę.
+  motor_holes = hole(arm.top, at: ring(center: [motor_r, 0], d: pcd, count: 4, start: 45 deg), d: motor_screw)
+  // Miejsce na koniec osi silnika i zawleczkę.
+  shaft_hole = hole(arm.top, at: [motor_r, 0], d: 8 mm)
+  // Dwa otwory nóżki do lądowania.
+  let leg_r = motor_r - pad_d / 2 - 11 mm - foot_x
+  foot_holes = hole(arm.top, at: [[leg_r - foot_x, 0], [leg_r + foot_x, 0]], d: 3.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = axis(shaft_hole, at: arm.top)
+  frame motor_screws = axis(motor_holes, at: arm.bottom)
+  frame foot_seat = place(origin: [leg_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_nut = axis(foot_holes, at: arm.top)
+}

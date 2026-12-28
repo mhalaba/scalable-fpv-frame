@@ -1,0 +1,17 @@
+partdown 3
+part "Bateria 6S" {
+  param length = 155 mm in 120..220 mm "Długość"
+  param width = 50 mm in 40..60 mm "Szerokość"
+  param h = 50 mm in 35..70 mm "Wysokość"
+  mass 900 g * (length * width * h) / 387500 mm3
+  color "#35556e"
+  bought
+  designation "Pakiet 6S LiPo, do {length:mm} x {width:mm} x {h:mm} mm"
+  sketch plan on xy { outline = rect(width, length, corner: 5 mm) }
+  pack = extrude(plan, h)
+  soft = fillet(edges(pack.top + pack.bottom, pack.sides), 2 mm)
+  sketch label_plan on pack.right { label = rect(length - 30 mm, h - 20 mm, center: [0, h / 2], corner: 3 mm) }
+  label = cut(label_plan, depth: 0.4 mm)
+  color label.floor "#d8dde1"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

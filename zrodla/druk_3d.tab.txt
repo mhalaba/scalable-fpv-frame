@@ -1,0 +1,109 @@
+{
+ "title": "Druk 3D",
+ "about": "Wydrukuj ramę 10 cali",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "0 <= main.wersja <= 2"
+ ],
+ "buy": [
+  {
+   "name": "Filament PA12-CF, nylon z włóknem węglowym",
+   "count": 2,
+   "note": "Szpule po 1 kg. Rama waży około 930 g, zapasowe ramię 190 g."
+  },
+  {
+   "name": "Filament PETG i TPU 95A",
+   "count": 1,
+   "note": "Nóżki z PETG, uchwyty i podkładka z TPU."
+  },
+  {
+   "name": "Śruby M4 x 45",
+   "count": 8,
+   "note": "Dłuższe niż w wersji z laminatu."
+  },
+  {
+   "name": "Śruby M3 x 60",
+   "count": 4,
+   "note": "Do stosu elektroniki."
+  },
+  {
+   "name": "Śruby M3 x 35",
+   "count": 8,
+   "note": "Do nóżek."
+  },
+  {
+   "name": "Śruby M3 x 12",
+   "count": 8,
+   "note": "Do słupków, od spodu."
+  },
+  {
+   "name": "Śruby M3 x 10 z łbem stożkowym",
+   "count": 8,
+   "note": "Do płyty górnej."
+  },
+  {
+   "name": "Śruby M2 x 10",
+   "count": 4,
+   "note": "Do nadajnika wideo."
+  },
+  {
+   "name": "Śruby M3 x 16",
+   "count": 16,
+   "note": "Do silników. Sprawdź głębokość gwintu."
+  },
+  {
+   "name": "Podkładki stalowe M4",
+   "count": 16,
+   "note": "Pod łby i nakrętki śrub ramion."
+  },
+  {
+   "name": "Podkładki stalowe M3, grubość 0,5 mm",
+   "count": 44,
+   "note": "Pod łby i nakrętki na nylonie i nóżkach. Nie pod łby stożkowe."
+  },
+  {
+   "name": "Klej do gwintów, średni",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Drukarka ze stołem 200 x 200 mm, na przykład Omni200 CF",
+  "Suszarka do filamentu",
+  "Klucze imbusowe 2 i 2,5 mm"
+ ],
+ "before": [
+  {
+   "title": "Przełącz model na wersję do druku",
+   "note": "W edytorze ustaw parametr Wersja na 2.\nWtedy lista Parts pokaże pliki ramy do pobrania."
+  },
+  {
+   "title": "Wysusz filament",
+   "note": "12 godzin w 80 °C albo według karty producenta.\nDrukuj prosto z suszarki. Wilgotny nylon jest słabszy."
+  },
+  {
+   "title": "Wydrukuj jedno ramię na próbę",
+   "note": "Płasko, spodem do stołu, obrócone o 45 stopni. Wypełnienie 100%.\nPo skosie zajmuje 172 x 172 mm, więc zostaje miejsce na obrzeże.\nSprawdź, czy śruby M3 i M4 przechodzą."
+  },
+  {
+   "title": "Wydrukuj resztę ramy",
+   "note": "Trzy ramiona, płytę dolną, główną i górną oraz dwa policzki.\nWszystko na płasko, bez podpór. Wydrukuj też zapasowe ramię."
+  },
+  {
+   "title": "Złóż jak wersję z laminatu",
+   "note": "Kolejność, przewody i zasady dla baterii są takie same jak w karcie Build it.\nRóżnią się długości śrub z listy i podkładki.\nGwint musi wystawać z każdej nakrętki. Jeśli nie wystaje, weź śrubę o rozmiar dłuższą, ale nigdy do silnika."
+  },
+  {
+   "title": "Skręcaj z wyczuciem",
+   "note": "Najpierw skręć wszystko bez kleju, z podkładkami. Przestań, gdy część przestaje się ruszać.\nPo dobie wykręcaj śruby silników po jednej, daj klej do gwintów i dokręć na gotowo.\nPotem dokręć pozostałe śruby. Nie ruszaj śrub, na których klej już stwardniał."
+  },
+  {
+   "title": "Oblataj spokojnie",
+   "note": "Zawis dwie minuty, potem dotknij mocowań silników.\nJeśli są gorące albo miękkie, nie lataj dalej.\nTa wersja jest do spokojnego latania. Po każdym uderzeniu wymień ramię."
+  },
+  {
+   "title": "Sprawdzaj śruby przed każdym lotem",
+   "note": "Nylon powoli ustępuje pod śrubami.\nPęknięcia najpierw szukaj przy krawędzi płyty głównej."
+  }
+ ]
+}

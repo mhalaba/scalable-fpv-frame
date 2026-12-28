@@ -1,0 +1,23 @@
+partdown 3
+part "Podkładka baterii" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#e8632c"
+  made by print(walls: 3, infill: 100)
+  or made by cut, material "Silicone" (density: 1200 kg/m3)
+  param length = 140 mm in 120..200 mm "Długość"
+  param width = 46 mm in 40..60 mm "Szerokość"
+  param t = 3 mm in 2..5 mm "Grubość"
+  param strap_y = 29 mm in 20..45 mm "Paski od środka"
+  // Wcięcia prowadzą paski, żeby bateria leżała płasko.
+  sketch plan on xy {
+    sheet = rect(width, length, corner: 5 mm)
+    notches = repeat(rect(20 mm, 23 mm), at: mirrored([[26 mm, strap_y]], across: both))
+    outline = sheet - notches
+  }
+  pad = extrude(plan, t)
+  // Rowki poprawiają tarcie.
+  sketch groove_plan on pad.top { lines = repeat(rect(28 mm, 1.2 mm), at: row(from: [0, -length / 2 + 8 mm], to: [0, length / 2 - 8 mm], count: 25)) }
+  grooves = cut(groove_plan, depth: 0.8 mm)
+  frame print_bed = place(pad.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

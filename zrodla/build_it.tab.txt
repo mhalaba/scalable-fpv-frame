@@ -1,0 +1,653 @@
+{
+ "title": "Build it",
+ "about": "Wytnij, wydrukuj i złóż",
+ "show": "build",
+ "format": "4.160",
+ "inputs": [
+  "10 <= main.prop_in <= 15",
+  "0 <= main.wersja <= 1",
+  "0 deg <= main.tilt <= 35 deg",
+  "arm.part.material = Carbon fiber or Basalt fiber laminate",
+  "bottom_plate.part.material = Carbon fiber or Basalt fiber laminate",
+  "main_plate.part.material = Carbon fiber or Basalt fiber laminate",
+  "top_plate.part.material = Carbon fiber or Basalt fiber laminate",
+  "cheek.part.material = Carbon fiber or Basalt fiber laminate"
+ ],
+ "buy": [
+  {
+   "name": "Laminat na ramiona, karbon albo bazalt, {arm.t as length}",
+   "parts": [
+    "arm.part"
+   ],
+   "count": 1,
+   "note": "Arkusz 500 x 400 mm, tkanina 0/90 stopni, żywica epoksydowa."
+  },
+  {
+   "name": "Laminat na płyty, karbon albo bazalt, {main_plate.t as length}",
+   "parts": [
+    "bottom_plate.part",
+    "main_plate.part"
+   ],
+   "count": 1,
+   "note": "Ten sam materiał co ramiona. Arkusz 500 x 400 mm."
+  },
+  {
+   "name": "Laminat na górę i policzki, karbon albo bazalt, {top_plate.t as length}",
+   "parts": [
+    "top_plate.part",
+    "cheek.part"
+   ],
+   "count": 1,
+   "note": "Arkusz 500 x 400 mm. Przy tej samej grubości wytnij z arkusza na płyty."
+  },
+  {
+   "name": "Filament {material}, twardość 95A",
+   "parts": [
+    "cradle.part",
+    "battery_pad.part",
+    "tail_mount.part"
+   ],
+   "note": "Około {parts.mass as mass}, na: {parts}. Obrysy i wypełnienie są zapisane w pliku do druku.",
+   "inputs": [
+    "material = TPU"
+   ]
+  },
+  {
+   "name": "Filament {material}",
+   "parts": [
+    "foot.part"
+   ],
+   "note": "Około {parts.mass as mass}, na nóżki. Drukuj je na boku, tak jak leżą w pliku.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Frez do laminatów 2 mm, węglikowy",
+   "count": 3,
+   "note": "Bazalt tępi frezy szybciej, weź zapas."
+  },
+  {
+   "name": "Wiertła węglikowe 2,2, 3,2 i 4,3 mm",
+   "count": 1,
+   "note": "Komplet."
+  },
+  {
+   "name": "Maska FFP3 i szczelne gogle",
+   "count": 1
+  },
+  {
+   "name": "Rzadki klej cyjanoakrylowy",
+   "count": 1,
+   "note": "Do zamknięcia krawędzi laminatu."
+  },
+  {
+   "name": "Klej do gwintów, średni",
+   "count": 1
+  },
+  {
+   "name": "Taśma dwustronna do podkładki baterii",
+   "count": 1
+  },
+  {
+   "name": "Przewód zasilania ze złączem i kondensator 35 V low ESR",
+   "count": 1,
+   "note": "Dla 10 cali co najmniej XT90 i 10 AWG. Dla 13 do 15 cali większe złącze bez iskry, na przykład AS150, i 8 AWG lub grubszy. Pakiet 6S z takim samym złączem."
+  },
+  {
+   "name": "Odbiornik radiowy",
+   "count": 1,
+   "note": "Zgodny z Twoją aparaturą."
+  },
+  {
+   "name": "Taśma materiałowa i opaski zaciskowe",
+   "count": 1
+  },
+  {
+   "name": "Oplot ochronny na przewód zasilania",
+   "count": 1,
+   "note": "Chroni izolację tam, gdzie przewód mija krawędź laminatu."
+  },
+  {
+   "name": "Ogranicznik prądu do pierwszego podłączenia",
+   "count": 1,
+   "note": "Tak zwany smoke stopper. Dobierz złącze albo przejściówkę do pakietu."
+  },
+  {
+   "name": "Torba lub skrzynka ognioodporna na pakiety",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Ploter CNC z odciągiem albo usługa cięcia",
+  "Wiertarka stołowa i pogłębiacz 90 stopni",
+  "Drukarka 3D, TPU i PETG",
+  "Klucze imbusowe 1,3, 2, 2,5 mm",
+  "Klucze płaskie 5,5, 7 i 8 mm",
+  "Lutownica 60 W lub mocniejsza",
+  "Miernik uniwersalny"
+ ],
+ "before": [
+  {
+   "title": "Sprawdź kupione części",
+   "note": "Zmierz rozstaw śrub silnika, stosu, kamery i nadajnika.\nPorównaj go z modelem, zanim zaczniesz ciąć."
+  },
+  {
+   "title": "Przygotuj się na pył",
+   "note": "Maska FFP3, gogle, rękawice, odciąg przy frezie.\nPył karbonowy przewodzi prąd: trzymaj go z dala od elektroniki.\nPył bazaltowy nie przewodzi, ale tak samo drażni płuca i skórę.\nZbieraj na mokro lub odkurzaczem HEPA, nie dmuchaj."
+  },
+  {
+   "title": "Zadbaj o pakiet LiPo",
+   "note": "Ładuj pod nadzorem, z dala od rzeczy palnych, ładowarką z balanserem.\nPrzechowuj naładowany do połowy.\nNie używaj pakietu spuchniętego, przebitego ani po uderzeniu."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "arm.part",
+    "bottom_plate.part",
+    "main_plate.part",
+    "top_plate.part",
+    "cheek.part"
+   ],
+   "inputs": [
+    "method = CNC router"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Wytnij części z laminatu",
+     "note": "Ułóż włókna wzdłuż i w poprzek ramion.\nPrzyklej arkusz do podkładu na całej powierzchni.\nTnij frezem 2 mm, kilkoma płytkimi przejściami.\nPlik nie uwzględnia średnicy freza: ustaw ją w programie plotera.",
+     "do": {
+      "tool": "cnc_router",
+      "on": "all - holes"
+     }
+    },
+    {
+     "title": "Wywierć otwory na wymiar",
+     "note": "Podłóż deskę, żeby laminat nie rozwarstwił się od spodu.\nWierć powoli, z odciągiem. Średnice są w pliku.\nW płycie górnej zrób od góry stożki 90 stopni na łby M3.",
+     "do": {
+      "tool": "drill_press",
+      "on": "holes",
+      "in": "scrap_board"
+     }
+    },
+    {
+     "title": "Wygładź i zaklej krawędzie",
+     "note": "Zeszlifuj krawędzie na mokro papierem 400, z obu stron.\nSzczeliny pasków zaokrąglij, aż będą gładkie. Ostre mogą przeciąć pasek.\nNasącz krawędzie rzadkim klejem i odczekaj, aż stwardnieje.\nWytrzyj części do czysta przed montażem elektroniki.",
+     "do": {
+      "tool": "sandpaper",
+      "on": "outline"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Przykręć słupki do płyty głównej",
+   "note": "Śruby M3 od spodu, kropla kleju do gwintów.",
+   "moves": [
+    {
+     "add": "posts",
+     "on": "deck_plate",
+     "from": "+z"
+    },
+    {
+     "add": "post_screws",
+     "on": "posts",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć nadajnik wideo",
+   "note": "Śruby M2 od spodu, dokręć lekko.\nNie włączaj nadajnika bez anteny, może się spalić.",
+   "moves": [
+    {
+     "add": "vtx",
+     "on": "deck_plate",
+     "from": "+z"
+    },
+    {
+     "add": "vtx_screws",
+     "on": "vtx",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Złóż moduł kamery",
+   "note": "Wsuń kamerę w kołyskę, przyłóż policzki.\nŚruby M2 zostaw luźne do ustawienia kąta.",
+   "moves": [
+    {
+     "add": "camera",
+     "on": "cradle",
+     "from": "-y"
+    },
+    {
+     "add": "cheeks[0]",
+     "on": "cradle",
+     "from": "+x"
+    },
+    {
+     "add": "cheeks[1]",
+     "on": "cradle",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "camera_screws[0]",
+      "camera_screws[1]"
+     ],
+     "on": "cheeks[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "camera_screws[2]",
+      "camera_screws[3]"
+     ],
+     "on": "cheeks[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Wsuń policzki w płytę główną",
+   "note": "Wypusty wchodzą w szczeliny z przodu.\nJeśli są ciasne, podszlifuj wypust, nie szczelinę.",
+   "moves": [
+    {
+     "add": "cradle",
+     "on": "deck_plate",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Ułóż ramiona na płycie dolnej",
+   "note": "Kliny mają się stykać pośrodku, bez szpar.",
+   "moves": [
+    {
+     "add": "arms",
+     "on": "bottom",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Połóż płytę główną na ramionach",
+   "note": "Kamera z przodu. Wszystkie otwory muszą być w osi.",
+   "moves": [
+    {
+     "add": "deck_plate",
+     "on": "arms",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Skręć ramiona ośmioma śrubami M4",
+   "note": "Włóż od spodu też cztery długie śruby M3 stosu.\nDokręcaj M4 na krzyż, aż ramiona przestaną się ruszać.\nPrzerwij, gdy laminat zaczyna się wgniatać.",
+   "moves": [
+    {
+     "add": "arm_screws",
+     "on": "bottom",
+     "from": "-z"
+    },
+    {
+     "add": "stack_screws",
+     "on": "bottom",
+     "from": "-z"
+    },
+    {
+     "add": "arm_nuts",
+     "on": "deck_plate",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć nóżki",
+   "note": "Pochylone na zewnątrz, w stronę silnika.\nPo dwie śruby M3 od spodu, nakrętki na górze ramion.",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "arms",
+     "from": "-z"
+    },
+    {
+     "add": "foot_screws",
+     "on": "feet",
+     "from": "-z"
+    },
+    {
+     "add": "foot_nuts",
+     "on": "arms",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć silniki",
+   "note": "Przewody w stronę środka. Klej do gwintów na każdą śrubę.\nŚruba wchodzi w silnik na około 4 mm. Sprawdź głębokość gwintu.\nMiernikiem upewnij się, że żaden przewód silnika nie ma zwarcia do śrub.\nNigdy nie bierz dłuższej śruby: może przebić uzwojenie. Gdy brakuje długości z listy, skróć dłuższą.",
+   "moves": [
+    {
+     "add": "motors",
+     "on": "arms",
+     "from": "+z"
+    },
+    {
+     "add": "bells",
+     "on": "motors",
+     "from": "+z"
+    },
+    {
+     "add": "motor_screws",
+     "on": "motors",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Osadź stos elektroniki",
+   "note": "Regulator na dole, kontroler na górze.\nGumki mają się lekko ugiąć, nie zgniatać.\nŻadna płytka nie może dotykać karbonu.",
+   "moves": [
+    {
+     "add": "stack",
+     "on": "deck_plate",
+     "from": "+z"
+    },
+    {
+     "add": "stack_nuts",
+     "on": "stack",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Przylutuj silniki i zasilanie",
+   "note": "Silniki do pól na rogach regulatora, taśmą do ramion.\nPrzewód zasilania i kondensator do pól baterii, pilnuj biegunów.\nPrzewód włóż w oplot i przypnij opaską do tylnego słupka.\nKamerę, nadajnik i odbiornik podłącz według schematu kontrolera.",
+   "wires": [
+    {
+     "color": [
+      "#1c1e21",
+      "#1c1e21",
+      "#1c1e21"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "motors[0]",
+      "-15 mm",
+      0,
+      "3 mm"
+     ],
+     "to": [
+      "stack",
+      "20 mm",
+      "6 mm",
+      "5.8 mm"
+     ],
+     "via": [
+      [
+       "motors[0]",
+       "-25 mm",
+       "6.5 mm",
+       "3 mm"
+      ],
+      [
+       "motors[0]",
+       "-70 mm",
+       "6.5 mm",
+       "3 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#1c1e21",
+      "#1c1e21",
+      "#1c1e21"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "motors[1]",
+      "-15 mm",
+      0,
+      "3 mm"
+     ],
+     "to": [
+      "stack",
+      "-20 mm",
+      "6 mm",
+      "5.8 mm"
+     ],
+     "via": [
+      [
+       "motors[1]",
+       "-25 mm",
+       "6.5 mm",
+       "3 mm"
+      ],
+      [
+       "motors[1]",
+       "-70 mm",
+       "6.5 mm",
+       "3 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#1c1e21",
+      "#1c1e21",
+      "#1c1e21"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "motors[2]",
+      "-15 mm",
+      0,
+      "3 mm"
+     ],
+     "to": [
+      "stack",
+      "-20 mm",
+      "-6 mm",
+      "5.8 mm"
+     ],
+     "via": [
+      [
+       "motors[2]",
+       "-25 mm",
+       "6.5 mm",
+       "3 mm"
+      ],
+      [
+       "motors[2]",
+       "-70 mm",
+       "6.5 mm",
+       "3 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#1c1e21",
+      "#1c1e21",
+      "#1c1e21"
+     ],
+     "d": "1.6 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "motors[3]",
+      "-15 mm",
+      0,
+      "3 mm"
+     ],
+     "to": [
+      "stack",
+      "20 mm",
+      "-6 mm",
+      "5.8 mm"
+     ],
+     "via": [
+      [
+       "motors[3]",
+       "-25 mm",
+       "6.5 mm",
+       "3 mm"
+      ],
+      [
+       "motors[3]",
+       "-70 mm",
+       "6.5 mm",
+       "3 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Załóż uchwyt i antenę",
+   "note": "Nasuń uchwyt na tylne słupki, wciśnij antenę.\nPodłącz ją do nadajnika.",
+   "moves": [
+    {
+     "add": "tail",
+     "on": "posts[1]",
+     "from": "+z"
+    },
+    {
+     "add": "antenna",
+     "on": "tail",
+     "from": [
+      0,
+      0.342,
+      0.94
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Pierwsze włączenie, bez śmigieł",
+   "note": "Podłącz baterię przez ogranicznik prądu.\nSprawdź w konfiguratorze żyroskop, odbiornik i failsafe.\nPrawy przód i lewy tył kręcą się w lewo, patrząc z góry. Pozostałe dwa w prawo.\nUstaw limit prądu według najsłabszego elementu: pakietu, złącza, przewodu albo regulatora.\nOdłącz baterię.",
+   "show": [
+    "motors",
+    "bells",
+    "stack"
+   ]
+  },
+  {
+   "title": "Przykręć płytę górną",
+   "note": "Wypusty policzków wchodzą w szczeliny.\nŁby śrub mają się schować, żeby nie dotykały baterii.\nUstaw kąt kamery i dokręć śruby M2.",
+   "moves": [
+    {
+     "add": "top",
+     "on": "posts",
+     "from": "+z"
+    },
+    {
+     "add": "top_screws",
+     "on": "top",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przyklej podkładkę baterii",
+   "note": "Rowkami do góry, wcięcia nad szczelinami pasków.",
+   "moves": [
+    {
+     "add": "pad",
+     "on": "top",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Zapnij baterię dwoma paskami",
+   "note": "Przełóż paski przez szczeliny pod płytą.\nPakiet pośrodku, żeby dron trzymał poziom.\nBateria nie może się przesunąć po mocnym pociągnięciu ręką.\nPrzypnij przewód zasilania, balanser i końcówki pasków z dala od śmigieł.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "pad",
+     "from": "+z"
+    },
+    {
+     "add": "straps",
+     "on": "battery",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Załóż śmigła dopiero na miejscu lotu",
+   "note": "Zakładaj przy odłączonej baterii, dopasuj kierunek do silnika.\nObróć każde śmigło ręką: nie może dotknąć przewodu ani paska.\nOdsuń ludzi. Wyłącz uzbrojenie silników, gaz na zero i dopiero podłącz pakiet.\nPierwszy lot nisko. Po lądowaniu najpierw odłącz pakiet, potem sprawdź śruby i silniki.",
+   "moves": [
+    {
+     "add": [
+      "props_a",
+      "props_b"
+     ],
+     "on": "bells",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "prop_nuts_a",
+      "prop_nuts_b"
+     ],
+     "on": "props_a",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "straps"
+ ],
+ "cut": {
+  "cnc_router": {
+   "sheet": [
+    "480 mm",
+    "380 mm"
+   ]
+  }
+ }
+}

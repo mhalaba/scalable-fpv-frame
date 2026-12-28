@@ -1,0 +1,24 @@
+partdown 3
+part "Śmigło" {
+  material "PA6-GF" (density: 1350 kg/m3)
+  color "#6b7480"
+  bought
+  designation "Śmigło 3-łopatowe {dia:mm} mm, otwór M5"
+  param dia = 254 mm in 200..400 mm "Średnica"
+  let r = dia / 2
+  // rough: skok 0,5 średnicy; profil przybliżony
+  let pitch = dia / 2
+  let foil = formula(x, c, th, is: turn(ellipse(c, th), atan(pitch / (2 * pi * x))))
+  sketch hub_plan on xy { outline = circle(d: 16 mm) }
+  hub = extrude(hub_plan, 10 mm)
+  sketch s0 on yz(4 mm) { s = move(foil(14 mm, 9 mm, 4.5 mm), by: [0, 5.2 mm]) }
+  sketch s1 on yz(r * 0.28) { s = move(foil(r * 0.28, r * 0.2, 3.2 mm), by: [0, 5.2 mm]) }
+  sketch s2 on yz(r * 0.6) { s = move(foil(r * 0.6, r * 0.17, 2.2 mm), by: [0, 5.2 mm]) }
+  sketch s3 on yz(r * 0.9) { s = move(foil(r * 0.9, r * 0.11, 1.5 mm), by: [0, 5.2 mm]) }
+  sketch s4 on yz(r - 0.2 mm) { s = move(foil(r, r * 0.04, 0.9 mm), by: [0, 5.2 mm]) }
+  blade = loft([s0, s1, s2, s3, s4])
+  blades = spin(blade, count: 3, about: z)
+  bore = hole(hub.top, at: [0, 0], d: 5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_seat = place(hub.top, at: [0, 0])
+}

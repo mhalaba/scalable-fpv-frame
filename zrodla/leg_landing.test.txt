@@ -1,0 +1,44 @@
+{
+ "title": "Twarde lądowanie",
+ "format": "5.160",
+ "target": 1.5,
+ "body": "feet[0]",
+ "inputs": [
+  "main.leg_h",
+  "main.prop_in"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dxl3t9y2166136261;axis=z;parts=7bffz,4,0 7uqs8,2,0 7w25x,1,0 ae5v9,4,0 bfuwq,1,0 byab4,1,0 cie9w,3,0 czyni,52,2 fvy5j,1,0 gzcab,24,0 h1tgr,8,0 hn77o,1,0 jui1l,1,0 modrc,8,0 p1bpw,2,0 r01y4,1,0 r7baz,1,0 sfd5i,1,0 stak5,1,0 ujupq,1,0 v46oo,4,1 y11jt,4,0;czyni:contact=-22.5,22.5,-18.8,13.2,-13.2,18.8 -9,9,-2.8,-2.8,2.8,2.8 -60,0,-7.6,-7.6,0,0;v46oo:contact=-22.5,22.5,-22.5,22.5 -9,9,-9,9 -60,0,0,0;v46oo:material=Carbon fiber;main.leg_h @ main.leg_h:mm1:60 @ main.leg_h=60;main.prop_in @ main.prop_in:1:10 @ main.prop_in=10;#=f9buum",
+  "touches": "0=1;0:v46oo=1;1=0",
+  "strength": "formed=",
+  "answer": "source=dxl3t9y2166136261;axis=z;solid=4032886276;strength=1213346956;up=[0,0,1];asked=2470246534;seconds=6",
+  "edges": "1h1x7f=x 5.6~5.6 1.22~9.44 middle max:9.44 min:1.22,y 0~0 -9~9 middle min:-9 max:9,z -60~-60 -60~-60 near min:-60 min:-60"
+ },
+ "partBox": [
+  [-22.5,-9,-60],
+  [22.5,9,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Ramię",
+   "faces": [
+    "leg flat [0,0,1] from [-21,-9,0] to [21,9,0] 0t7z-lpm3-98-@pgxb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Podłoże",
+   "faces": [
+    "leg flat [0,0,-1] from [1.22,-9,-60] to [9.44,9,-60] 0t7z-rmna-100-jtq1-pv89-@0xzy"
+   ],
+   "spot": ["5.6 mm",0,"-60 mm"],
+   "force": ["-100 N",0,"400 N"],
+   "supports": false
+  }
+ ]
+}

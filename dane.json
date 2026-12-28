@@ -1,0 +1,1818 @@
+{
+ "warianty": {
+  "karbon_10": {
+   "smiglo_cale": 10,
+   "rozstaw_silnikow_przekatna_mm": 430,
+   "masa_z_bateria_900g_kg": 2.219,
+   "grubosci_mm": {
+    "ramie": 8,
+    "plyta_dolna_i_glowna": 3,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 60,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 20 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 35 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 8 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 12 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 20 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 6 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 155 x 50 x 50 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 254 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 27,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 21,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "31 g TPU, 105 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      103.21,
+      103.21
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_8mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      231.18,
+      36.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      103.21,
+      176.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      176.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      36.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.73,
+    "zapas_uderzenie_od_dolu": 1.06,
+    "zapas_uderzenie_z_boku": 2.21,
+    "zapas_ladowanie_na_jedna_nozke": 2.16,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "karbon_11": {
+   "smiglo_cale": 11,
+   "rozstaw_silnikow_przekatna_mm": 470,
+   "masa_z_bateria_900g_kg": 2.424,
+   "grubosci_mm": {
+    "ramie": 8,
+    "plyta_dolna_i_glowna": 3,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 66,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 20 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 35 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 8 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 12 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 20 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 6 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 163 x 51 x 52 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 279.4 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 33,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 22,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "32 g TPU, 129 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      108.16,
+      108.16
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_8mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      251.18,
+      36.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      108.16,
+      186.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      186.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      36.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 2.96,
+    "zapas_uderzenie_od_dolu": 1.0,
+    "zapas_uderzenie_z_boku": 2.31,
+    "zapas_ladowanie_na_jedna_nozke": 2.2,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "karbon_12": {
+   "smiglo_cale": 12,
+   "rozstaw_silnikow_przekatna_mm": 515,
+   "masa_z_bateria_900g_kg": 2.759,
+   "grubosci_mm": {
+    "ramie": 10,
+    "plyta_dolna_i_glowna": 3,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 72,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 40 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 8 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 14 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 6 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 171 x 52 x 54 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 304.8 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 40,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 24,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "34 g TPU, 158 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      113.11,
+      113.11
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_10mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      273.68,
+      37.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      113.11,
+      196.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      196.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      36.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.05,
+    "zapas_uderzenie_od_dolu": 1.26,
+    "zapas_uderzenie_z_boku": 2.5,
+    "zapas_ladowanie_na_jedna_nozke": 2.43,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "karbon_13": {
+   "smiglo_cale": 13,
+   "rozstaw_silnikow_przekatna_mm": 560,
+   "masa_z_bateria_900g_kg": 3.336,
+   "grubosci_mm": {
+    "ramie": 14,
+    "plyta_dolna_i_glowna": 4,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 78,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 45 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M4 x 18 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 179 x 53 x 56 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 49 mm, śruby na okręgu 25 mm",
+    "4 x Śmigło 3-łopatowe 330.2 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 48,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 26,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "36 g TPU, 190 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      118.06,
+      118.06
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_14mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      299.18,
+      42.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      118.06,
+      206.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      206.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      37.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.23,
+    "zapas_uderzenie_od_dolu": 1.15,
+    "zapas_uderzenie_z_boku": 1.81,
+    "zapas_ladowanie_na_jedna_nozke": 2.35,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "karbon_15": {
+   "smiglo_cale": 15,
+   "rozstaw_silnikow_przekatna_mm": 645,
+   "masa_z_bateria_900g_kg": 3.978,
+   "grubosci_mm": {
+    "ramie": 14,
+    "plyta_dolna_i_glowna": 4,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 90,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 45 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M4 x 18 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 195 x 55 x 60 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 49 mm, śruby na okręgu 25 mm",
+    "4 x Śmigło 3-łopatowe 381 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 67,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 30,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "40 g TPU, 266 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      127.96,
+      127.96
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_14mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      341.68,
+      43.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      127.96,
+      226.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      226.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      37.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 2.57,
+    "zapas_uderzenie_od_dolu": 0.926,
+    "zapas_uderzenie_z_boku": 1.57,
+    "zapas_ladowanie_na_jedna_nozke": 2.57,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "bazalt_10": {
+   "smiglo_cale": 10,
+   "rozstaw_silnikow_przekatna_mm": 430,
+   "masa_z_bateria_900g_kg": 2.451,
+   "grubosci_mm": {
+    "ramie": 10,
+    "plyta_dolna_i_glowna": 4,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 60,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 40 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 14 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 155 x 50 x 50 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 254 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 27,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 21,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "31 g TPU, 105 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      103.21,
+      103.21
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_10mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      231.18,
+      36.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      103.21,
+      176.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      176.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      37.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 4.19,
+    "zapas_uderzenie_od_dolu": 1.18,
+    "zapas_uderzenie_z_boku": 2.04,
+    "zapas_ladowanie_na_jedna_nozke": 1.95,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "bazalt_11": {
+   "smiglo_cale": 11,
+   "rozstaw_silnikow_przekatna_mm": 470,
+   "masa_z_bateria_900g_kg": 2.686,
+   "grubosci_mm": {
+    "ramie": 10,
+    "plyta_dolna_i_glowna": 4,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 66,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 40 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 14 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 163 x 51 x 52 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 279.4 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 33,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 22,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "32 g TPU, 129 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      108.16,
+      108.16
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_10mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      251.18,
+      36.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      108.16,
+      186.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      186.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      37.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.14,
+    "zapas_uderzenie_od_dolu": 1.05,
+    "zapas_uderzenie_z_boku": 1.96,
+    "zapas_ladowanie_na_jedna_nozke": 1.99,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "bazalt_12": {
+   "smiglo_cale": 12,
+   "rozstaw_silnikow_przekatna_mm": 515,
+   "masa_z_bateria_900g_kg": 3.075,
+   "grubosci_mm": {
+    "ramie": 12,
+    "plyta_dolna_i_glowna": 4,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 72,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 45 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 16 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 25 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 171 x 52 x 54 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 304.8 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 40,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 24,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "34 g TPU, 158 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      113.11,
+      113.11
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_12mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      273.68,
+      37.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_4mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      113.11,
+      196.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      196.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      37.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.09,
+    "zapas_uderzenie_od_dolu": 1.17,
+    "zapas_uderzenie_z_boku": 2.12,
+    "zapas_ladowanie_na_jedna_nozke": 2.18,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "bazalt_13": {
+   "smiglo_cale": 13,
+   "rozstaw_silnikow_przekatna_mm": 560,
+   "masa_z_bateria_900g_kg": 3.609,
+   "grubosci_mm": {
+    "ramie": 14,
+    "plyta_dolna_i_glowna": 5,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 78,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 45 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M4 x 18 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 179 x 53 x 56 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 49 mm, śruby na okręgu 25 mm",
+    "4 x Śmigło 3-łopatowe 330.2 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 48,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 26,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "36 g TPU, 190 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_5mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      118.06,
+      118.06
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_14mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      299.18,
+      42.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_5mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      118.06,
+      206.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      206.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      38.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 2.63,
+    "zapas_uderzenie_od_dolu": 0.944,
+    "zapas_uderzenie_z_boku": 1.46,
+    "zapas_ladowanie_na_jedna_nozke": 2.17,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "bazalt_15": {
+   "smiglo_cale": 15,
+   "rozstaw_silnikow_przekatna_mm": 645,
+   "masa_z_bateria_900g_kg": 4.315,
+   "grubosci_mm": {
+    "ramie": 14,
+    "plyta_dolna_i_glowna": 5,
+    "plyta_gorna": 3,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 90,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 45 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 10 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 8 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M4 x 18 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 30 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 195 x 55 x 60 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 49 mm, śruby na okręgu 25 mm",
+    "4 x Śmigło 3-łopatowe 381 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 67,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 30,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "40 g TPU, 266 g PETG",
+   "dxf": [
+    {
+     "plik": "plyta_dolna_5mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      127.96,
+      127.96
+     ],
+     "otwory": 13
+    },
+    {
+     "plik": "ramie_14mm_x4.dxf",
+     "sztuk": 4,
+     "wymiar_mm": [
+      341.68,
+      43.0
+     ],
+     "otwory": 10
+    },
+    {
+     "plik": "plyta_glowna_5mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      127.96,
+      226.0
+     ],
+     "otwory": 28
+    },
+    {
+     "plik": "plyta_gorna_3mm_x1.dxf",
+     "sztuk": 1,
+     "wymiar_mm": [
+      57.0,
+      226.0
+     ],
+     "otwory": 17
+    },
+    {
+     "plik": "policzek_kamery_3mm_x2.dxf",
+     "sztuk": 2,
+     "wymiar_mm": [
+      42.0,
+      38.0
+     ],
+     "otwory": 2
+    }
+   ],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 2.2,
+    "zapas_uderzenie_od_dolu": 0.797,
+    "zapas_uderzenie_z_boku": 1.33,
+    "zapas_ladowanie_na_jedna_nozke": 2.37,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  },
+  "druk3d_10": {
+   "smiglo_cale": 10,
+   "rozstaw_silnikow_przekatna_mm": 430,
+   "masa_z_bateria_900g_kg": 2.751,
+   "grubosci_mm": {
+    "ramie": "12-33, zmienna",
+    "plyta_dolna_i_glowna": 6,
+    "plyta_gorna": 5,
+    "policzki": 3
+   },
+   "nozki_wysokosc_mm": 60,
+   "sruby": [
+    {
+     "typ": "ISO 7380 M4 x 45 mm",
+     "sztuk": 8,
+     "gdzie": "ramiona, z nakrętką M4"
+    },
+    {
+     "typ": "ISO 7380 M3 x 60 mm",
+     "sztuk": 4,
+     "gdzie": "stos elektroniki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M3 x 12 mm",
+     "sztuk": 8,
+     "gdzie": "słupki od spodu płyty głównej"
+    },
+    {
+     "typ": "ISO 10642 M3 (łeb stożkowy) x 10 mm",
+     "sztuk": 8,
+     "gdzie": "płyta górna do słupków"
+    },
+    {
+     "typ": "ISO 7380 M3 x 16 mm",
+     "sztuk": 16,
+     "gdzie": "silniki"
+    },
+    {
+     "typ": "ISO 7380 M3 x 35 mm",
+     "sztuk": 8,
+     "gdzie": "nóżki, z nakrętką M3"
+    },
+    {
+     "typ": "ISO 7380 M2 x 10 mm",
+     "sztuk": 4,
+     "gdzie": "nadajnik wideo"
+    },
+    {
+     "typ": "ISO 7380 M2 x 8 mm",
+     "sztuk": 4,
+     "gdzie": "kołyska kamery"
+    }
+   ],
+   "nakretki": [
+    {
+     "typ": "ISO 10511 M4",
+     "sztuk": 8
+    },
+    {
+     "typ": "ISO 10511 M3",
+     "sztuk": 12
+    },
+    {
+     "typ": "M5 samohamowna na śmigła",
+     "sztuk": 4
+    }
+   ],
+   "slupki": "M3 x 30 mm, średnica 6 mm, 8 szt.",
+   "kupne": [
+    "1 x Kamera FPV micro 19 x 19 mm",
+    "1 x Kontroler lotu + regulator 4w1, rozstaw 30,5 x 30,5 mm",
+    "1 x Nadajnik wideo, rozstaw 20 x 20 mm, M2",
+    "1 x Antena RHCP do nadajnika wideo",
+    "1 x Pakiet 6S LiPo, do 155 x 50 x 50 mm",
+    "2 x Pasek na rzep 20 mm z gumą antypoślizgową",
+    "4 x Silnik klasy 38 mm, śruby na okręgu 19 mm",
+    "4 x Śmigło 3-łopatowe 254 mm, otwór M5"
+   ],
+   "wydruki": [
+    {
+     "czesc": "ramie_PA12CF",
+     "sztuk": 4,
+     "gramy_jedna_szt": 187,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "plyta_dolna_PA12CF",
+     "sztuk": 1,
+     "gramy_jedna_szt": 53,
+     "obrysy": 6,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "plyta_glowna_PA12CF",
+     "sztuk": 1,
+     "gramy_jedna_szt": 81,
+     "obrysy": 6,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "plyta_gorna_PA12CF",
+     "sztuk": 1,
+     "gramy_jedna_szt": 42,
+     "obrysy": 6,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "policzek_kamery_PA12CF",
+     "sztuk": 2,
+     "gramy_jedna_szt": 4,
+     "obrysy": 6,
+     "wypelnienie_proc": 60
+    },
+    {
+     "czesc": "kolyska_kamery_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 4,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "uchwyt_anteny_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 7,
+     "obrysy": 4,
+     "wypelnienie_proc": 40
+    },
+    {
+     "czesc": "nozka_PETG",
+     "sztuk": 4,
+     "gramy_jedna_szt": 27,
+     "obrysy": 8,
+     "wypelnienie_proc": 100
+    },
+    {
+     "czesc": "podkladka_baterii_TPU",
+     "sztuk": 1,
+     "gramy_jedna_szt": 21,
+     "obrysy": 3,
+     "wypelnienie_proc": 100
+    }
+   ],
+   "filament_razem": "928 g PA12-CF, 31 g TPU, 105 g PETG",
+   "dxf": [],
+   "wytrzymalosc": {
+    "zapas_pelny_gaz": 3.33,
+    "zapas_uderzenie_od_dolu": 0.838,
+    "zapas_uderzenie_z_boku": 0.725,
+    "zapas_ladowanie_na_jedna_nozke": 1.74,
+    "uwaga": "zapas poniżej 1 oznacza pęknięcie"
+   }
+  }
+ },
+ "zalozenia": {
+  "ciag_na_silnik_N": "45 przy 10 calach, 54 przy 11, 65 przy 12, 90 przy 13 i 15",
+  "uderzenie_N": "500 do 12 cali, 800 dla 13 i 15, w mocowanie silnika",
+  "ladowanie": "na jedną nóżkę 400 N przy 2,2 kg, skalowane masą, plus 1/4 siły w bok",
+  "karbon": "E 50 GPa, 350 MPa",
+  "bazalt": "E 22 GPa, 280 MPa",
+  "PA12-CF": "80% typowego nylonu z włóknem węglowym, 45 stopni C, 10 godzin",
+  "kryterium": "zapas co najmniej 2 laminat (po odjęciu na drgania do 33%), 3 druk, 1,5 nóżka",
+  "kamera": "rozstaw typowy, porównaj z kupioną"
+ },
+ "nie_sprawdzono": [
+  "nic nie zbudowano ani nie oblatano",
+  "śruby, nakrętki i gwinty",
+  "płyty pod uderzeniem",
+  "pełzanie nylonu pod śrubami",
+  "temperatura przy silniku",
+  "drgania tylko ręcznie: rezonans blisko obrotów zawisu jest możliwy",
+  "zmęczenie po wielu lądowaniach",
+  "bateria 900 g przyjęta w każdym rozmiarze, większe pakiety ważą więcej",
+  "dane materiałów są typowe, nie z kart producenta"
+ ]
+}

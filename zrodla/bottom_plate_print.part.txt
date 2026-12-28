@@ -1,0 +1,32 @@
+partdown 3
+part "Płyta dolna, druk" {
+  // why: użytkownik chciał też wersję do druku, tylko 10 cali; płyty są grubsze niż z laminatu
+  material "PA12-CF" (density: 1060 kg/m3)
+  color "#3d444d"
+  made by print(walls: 6, infill: 100)
+  param t = 3 mm in 2..8 mm "Grubość płyty"
+  param root_h = 16.5 mm in 15..24 mm "Połowa szerokości nasady ramienia"
+  param bolt_r = 50 mm in 45..70 mm "Od środka do śrub M4"
+  param bolt_c = 7.5 mm in 6..14 mm "Śruby M4 od osi ramienia"
+  let q = sqrt(0.5)
+  let a = (bolt_r - bolt_c) * q
+  let b = (bolt_r + bolt_c) * q
+
+  // Krzyż pod nasadami czterech ramion.
+  sketch plan on xy {
+    bar = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: 45 deg)
+    bar2 = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: -45 deg)
+    relief = circle(d: 12 mm)
+    outline = round(bar + bar2, 5 mm) - relief
+  }
+  plate = extrude(plan, t)
+  // Śruby M3 stosu, rozstaw 30,5 mm.
+  stack_holes = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 3.2 mm)
+  // Osiem śrub M4 zaciskających ramiona.
+  arm_bolts = hole(plate.bottom, at: mirrored([[a, b], [b, a]], across: both), d: 4.3 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_seats = spin(place(origin: [0, 0, t], z: [0, 0, 1], x: [q, q, 0]), count: 4, about: z)
+  frame stack_heads = axis(stack_holes, at: plate.bottom)
+  frame arm_heads = axis(arm_bolts, at: plate.bottom)
+}

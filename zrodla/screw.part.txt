@@ -1,0 +1,17 @@
+partdown 3
+part "Śruba z łbem kulistym" {
+  material "1018 steel"
+  color "#8b9096"
+  bought
+  designation "ISO 7380 M{d:mm} x {length:mm}, klasa 10.9"
+  param d = 3 mm in 2..5 mm "Gwint"
+  param length = 8 mm in 4..60 mm "Długość"
+  sketch head_plan on xy { ring = circle(d: 1.9 * d) }
+  head = extrude(head_plan, 0.55 * d)
+  sketch shank_plan on head.bottom { ring = circle(d: d) }
+  shank = extrude(shank_plan, length)
+  dome = fillet(edges(head.top, head.sides), 0.4 * d)
+  sketch key_plan on head.top { key = ngon(6, across: 0.62 * d) }
+  key = cut(key_plan, depth: 0.35 * d)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

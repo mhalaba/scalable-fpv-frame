@@ -1,0 +1,14 @@
+partdown 3
+part "Słupek" {
+  material "6061-T6"
+  color "#9fb4c4"
+  bought
+  designation "Słupek aluminiowy M3 x {h:mm}, średnica 6 mm"
+  param h = 30 mm in 20..40 mm "Wysokość"
+  sketch plan on xy { outline = circle(d: 6 mm) }
+  post = extrude(plan, h)
+  low = hole(post.bottom, at: [0, 0], d: 3 mm, depth: 9 mm)
+  high = hole(post.top, at: [0, 0], d: 3 mm, depth: 9 mm)
+  waist_top = chamfer(edges(post.top + post.bottom, post.sides), 0.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

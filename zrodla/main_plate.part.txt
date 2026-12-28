@@ -1,0 +1,58 @@
+partdown 3
+part "Płyta główna" {
+  // why: użytkownik chciał dwie wersje, karbon i bazalt
+  param basalt: count = 0 in 0..1 "Laminat: 0 karbon, 1 bazalt"
+  // rough: sztywność i wytrzymałość karbonu; bazalt liczony jest osobno (22 GPa, 280 MPa)
+  material "Carbon fiber" (density: [1600 kg/m3, 1950 kg/m3][basalt], modulus: 50 GPa, yield: 350 MPa)
+  color "#2d3035"
+  made by cnc_router then drill
+  or made by waterjet then drill, material "Carbon fiber" (density: 1600 kg/m3, modulus: 50 GPa, yield: 350 MPa), warning "Strumień wody może rozwarstwić krawędzie, więc otwory trzeba wiercić osobno"
+  or made by cnc_router then drill, material "Basalt fiber laminate" (density: 1950 kg/m3, modulus: 22 GPa, yield: 280 MPa), warning "Bazalt jest cięższy i mniej sztywny, więc wymaga grubszych płyt"
+  param t = 3 mm in 2..6 mm "Grubość płyty"
+  param half_l = 88 mm in 80..130 mm "Połowa długości"
+  param width = 57 mm in 54..70 mm "Szerokość kręgosłupa"
+  param post_x = 22 mm in 20..26 mm "Słupki od osi"
+  param post_y = 53.7 mm in 45..80 mm "Słupki środkowe od środka"
+  param root_h = 16.5 mm in 15..24 mm "Połowa szerokości nasady ramienia"
+  param bolt_r = 50 mm in 45..70 mm "Od środka do śrub M4"
+  param bolt_c = 7.5 mm in 6..14 mm "Śruby M4 od osi ramienia"
+  let q = sqrt(0.5)
+  let a = (bolt_r - bolt_c) * q
+  let b = (bolt_r + bolt_c) * q
+
+  // Kręgosłup z czterema łapami nad nasadami ramion.
+  sketch plan on xy {
+    spine = rect(width, 2 * half_l, corner: 9 mm)
+    bar = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: 45 deg)
+    bar2 = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: -45 deg)
+    outline = round(spine + bar + bar2, 5 mm)
+  }
+  plate = extrude(plan, t)
+  // Przejścia na przewody silników i zasilania.
+  sketch wires on plate.top {
+    front_slot = rect(24 mm, 9 mm, center: [0, -38 mm], corner: 4 mm)
+    rear_slot = rect(24 mm, 9 mm, center: [0, 32 mm], corner: 4 mm)
+  }
+  wire_slots = cut(wires)
+  // Gniazda na wypusty policzków kamery, z podcięciami narożników pod frez 2 mm.
+  sketch tabs on plate.top {
+    slits = repeat(rect(3.2 mm, 14.2 mm), at: [[14 mm, -half_l + 17 mm], [-14 mm, -half_l + 17 mm]])
+    corners = repeat(circle(d: 2.02 mm), at: grid(center: [14 mm, -half_l + 17 mm], count: [2, 2], step: [1.8 mm, 12.8 mm])) + repeat(circle(d: 2.02 mm), at: grid(center: [-14 mm, -half_l + 17 mm], count: [2, 2], step: [1.8 mm, 12.8 mm]))
+  }
+  tab_slots = cut(tabs)
+  // Stos elektroniki, rozstaw 30,5 mm.
+  stack_holes = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 3.2 mm)
+  // Śruby M4 ramion.
+  arm_bolts = hole(plate.top, at: mirrored([[a, b], [b, a]], across: both), d: 4.3 mm)
+  // Osiem słupków płyty górnej.
+  posts = hole(plate.top, at: mirrored([[post_x, post_y], [post_x, half_l - 6.5 mm]], across: both), d: 3.2 mm)
+  // Nadajnik wideo, rozstaw 20 x 20 mm.
+  vtx_holes = hole(plate.top, at: grid(center: [0, post_y + 4 mm], count: [2, 2], step: [20 mm, 20 mm]), d: 2.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stack_seat = place(plate.top, at: [0, 0])
+  frame vtx_seat = place(plate.top, at: [0, post_y + 4 mm])
+  frame arm_nuts = axis(arm_bolts, at: plate.top)
+  frame post_seats = axis(posts, at: plate.top)
+  frame post_heads = axis(posts, at: plate.bottom)
+  frame vtx_heads = axis(vtx_holes, at: plate.bottom)
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Pasek baterii" {
+  material "Nylon webbing" (density: 700 kg/m3)
+  color "#e8632c"
+  bought
+  designation "Pasek na rzep 20 mm z gumą antypoślizgową"
+  param pack_w = 50 mm in 40..60 mm "Szerokość baterii"
+  param pack_h = 50 mm in 35..70 mm "Wysokość baterii"
+  param plate_t = 3 mm in 2..8 mm "Płyta górna"
+  param pad_t = 3 mm in 2..5 mm "Podkładka"
+  let w = 1.4 mm
+  let x1 = 20.5 mm
+  let x2 = pack_w / 2 + 0.8 mm
+  let z1 = plate_t + 0.9 mm
+  let z2 = plate_t + pad_t + pack_h + 0.8 mm
+  // Pętla pod płytą, przez szczeliny i dookoła baterii.
+  sketch loop_plan on xz(-10 mm) {
+    low = stroke([[-x2, z1], [-x1, z1], [-x1, -0.8 mm], [x1, -0.8 mm], [x1, z1], [x2, z1]], width: w)
+    high = stroke([[-x2, z1 - w / 2], [-x2, z2], [x2, z2], [x2, z1 - w / 2]], width: w)
+    outline = low + high
+  }
+  loop = extrude(loop_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T14:10:00Z"
+ },
+ "title": "Rama FPV 10 cali, skalowalna",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Przelot przez bramki i zawis"
+  },
+  {
+   "title": "Build it",
+   "about": "Wytnij laminat, wydrukuj TPU i złóż"
+  },
+  {
+   "title": "Simulate crash",
+   "about": "Czy ramię przetrwa uderzenie w ziemię?"
+  },
+  {
+   "title": "Compare motors",
+   "about": "Jakie KV i jaki czas lotu wybrać?"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-27T14:46:46.467Z"}
+}

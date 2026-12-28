@@ -1,0 +1,35 @@
+partdown 3
+part "Płyta dolna" {
+  // why: użytkownik chciał dwie wersje, karbon i bazalt
+  param basalt: count = 0 in 0..1 "Laminat: 0 karbon, 1 bazalt"
+  // rough: sztywność i wytrzymałość karbonu; bazalt liczony jest osobno (22 GPa, 280 MPa)
+  material "Carbon fiber" (density: [1600 kg/m3, 1950 kg/m3][basalt], modulus: 50 GPa, yield: 350 MPa)
+  color "#2d3035"
+  made by cnc_router then drill
+  or made by waterjet then drill, material "Carbon fiber" (density: 1600 kg/m3, modulus: 50 GPa, yield: 350 MPa), warning "Strumień wody może rozwarstwić krawędzie, więc otwory trzeba wiercić osobno"
+  or made by cnc_router then drill, material "Basalt fiber laminate" (density: 1950 kg/m3, modulus: 22 GPa, yield: 280 MPa), warning "Bazalt jest cięższy i mniej sztywny, więc wymaga grubszych płyt"
+  param t = 3 mm in 2..6 mm "Grubość płyty"
+  param root_h = 16.5 mm in 15..24 mm "Połowa szerokości nasady ramienia"
+  param bolt_r = 50 mm in 45..70 mm "Od środka do śrub M4"
+  param bolt_c = 7.5 mm in 6..14 mm "Śruby M4 od osi ramienia"
+  let q = sqrt(0.5)
+  let a = (bolt_r - bolt_c) * q
+  let b = (bolt_r + bolt_c) * q
+
+  // Krzyż pod nasadami czterech ramion.
+  sketch plan on xy {
+    bar = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: 45 deg)
+    bar2 = rect(2 * (bolt_r + 10 mm), 2 * root_h, corner: 6 mm, turn: -45 deg)
+    relief = circle(d: 12 mm)
+    outline = round(bar + bar2, 5 mm) - relief
+  }
+  plate = extrude(plan, t)
+  // Śruby M3 stosu, rozstaw 30,5 mm.
+  stack_holes = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [30.5 mm, 30.5 mm]), d: 3.2 mm)
+  // Osiem śrub M4 zaciskających ramiona.
+  arm_bolts = hole(plate.bottom, at: mirrored([[a, b], [b, a]], across: both), d: 4.3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_seats = spin(place(origin: [0, 0, t], z: [0, 0, 1], x: [q, q, 0]), count: 4, about: z)
+  frame stack_heads = axis(stack_holes, at: plate.bottom)
+  frame arm_heads = axis(arm_bolts, at: plate.bottom)
+}

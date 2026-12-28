@@ -1,0 +1,23 @@
+partdown 3
+part "Kołyska kamery" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#e8632c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "TPU" (density: 1150 kg/m3)
+  param cam_w = 19 mm in 14..20 mm "Szerokość kamery"
+  param wall = 3 mm in 2..4 mm "Ścianka"
+  // Ceownik z miękkiego TPU oddziela kamerę od drgań ramy.
+  sketch plan on xy(-cam_w / 2) {
+    outer = rect(cam_w + 2 * wall, cam_w + wall, center: [0, wall / 2], corner: 1 mm)
+    inner = rect(cam_w, cam_w + 1 mm, center: [0, -0.5 mm])
+    outline = outer - inner
+  }
+  body = extrude(plan, cam_w)
+  // Okno na wtyczkę kamery.
+  sketch plug_plan on body.back { opening = rect(13 mm, 10 mm, corner: 2 mm) }
+  plug = cut(plug_plan, depth: wall + 1 mm)
+  // Otwory śrub M2 na wylot przez obie ścianki.
+  screws = hole(body.right, at: [[0, 0], [7 mm, 0]], d: 2.2 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

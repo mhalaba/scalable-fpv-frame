@@ -1,0 +1,40 @@
+partdown 3
+part "Płyta górna, druk" {
+  // why: użytkownik chciał też wersję do druku, tylko 10 cali; płyty są grubsze niż z laminatu
+  material "PA12-CF" (density: 1060 kg/m3)
+  color "#3d444d"
+  made by print(walls: 6, infill: 100)
+  param t = 3 mm in 2..8 mm "Grubość płyty"
+  param half_l = 88 mm in 80..130 mm "Połowa długości"
+  param width = 57 mm in 54..70 mm "Szerokość"
+  param post_x = 22 mm in 20..26 mm "Słupki od osi"
+  param post_y = 53.7 mm in 45..80 mm "Słupki środkowe od środka"
+  param strap_y = 29 mm in 20..45 mm "Paski od środka"
+
+  // Pokład pod baterię.
+  sketch plan on xy { outline = rect(width, 2 * half_l, corner: 9 mm) }
+  plate = extrude(plan, t)
+  // Okna zdejmują masę tam, gdzie płyta prawie nie pracuje.
+  sketch window_plan on plate.top {
+    mid = rect(24 mm, 22 mm, corner: 7 mm)
+    front = rect(22 mm, 20 mm, corner: 7 mm, center: [0, -strap_y - 1 mm])
+    rear = rect(24 mm, 34 mm, corner: 7 mm, center: [0, post_y - 1 mm])
+  }
+  windows = cut(window_plan)
+  // Szczeliny na dwa paski baterii 20 mm.
+  sketch strap_plan on plate.top {
+    slits = repeat(rect(3 mm, 22 mm, corner: 1.4 mm), at: mirrored([[20.5 mm, strap_y]], across: both))
+  }
+  strap_slots = cut(strap_plan)
+  // Gniazda na wypusty policzków kamery, z podcięciami narożników pod frez 2 mm.
+  sketch tabs on plate.top {
+    slits = repeat(rect(3.4 mm, 14.4 mm), at: [[14 mm, -half_l + 17 mm], [-14 mm, -half_l + 17 mm]])
+    corners = repeat(circle(d: 2.02 mm), at: grid(center: [14 mm, -half_l + 17 mm], count: [2, 2], step: [1.8 mm, 12.8 mm])) + repeat(circle(d: 2.02 mm), at: grid(center: [-14 mm, -half_l + 17 mm], count: [2, 2], step: [1.8 mm, 12.8 mm]))
+  }
+  tab_slots = cut(tabs)
+  // Łby stożkowe chowają się w płycie, żeby nie dotykały baterii.
+  posts = hole(plate.top, at: mirrored([[post_x, post_y], [post_x, half_l - 6.5 mm]], across: both), d: 3.2 mm, countersink_d: 6.4 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_screws = axis(posts, at: plate.top)
+}

@@ -1,0 +1,183 @@
+partdown 3
+assembly "Rama FPV 10 cali, skalowalna" {
+  // why: jeden parametr skaluje całą ramę; użytkownik chciał skalowania do 15 cali
+  param prop_in: ratio = 10 in 10..15 "Średnica śmigła w calach"
+  // why: użytkownik chciał trzy wersje; bazalt i druk dostają własne grubości, a druk jest zawsze 10-calowy
+  param wersja: count = 0 in 0..2 "Wersja: 0 karbon, 1 bazalt, 2 druk (tylko 10 cali)"
+  param tilt = 25 deg in 0..35 deg "Pochylenie kamery"
+  // why: użytkownik chciał dłuższe nóżki; rosną razem ze śmigłem
+  param leg_h = 60 mm in 30..100 mm "Długość nóżek przy śmigle 10 cali"
+
+  // Od śmigła zależy rozstaw silników i przekrój ramion.
+  let basalt = [0, 1, 0][wersja]
+  let druk = [0, 0, 1][wersja]
+  let cali = [prop_in, prop_in, 10][wersja]
+  let n = cali - 10
+  let big = min(1, max(0, ceil(cali - 12.01)))
+  let prop_d = cali * 1 inch
+  let wheelbase = 5 mm * round(cali * 1 inch * 1.69 / 5 mm)
+  let motor_r = wheelbase / 2
+  // Do 12 cali grubość rośnie ze śmigłem, a powyżej 14 mm wystarcza silnikom do 90 N.
+  let arm_t = [[2 mm * ceil([0.35, 0.45][basalt] * cali - 0.001), 14 mm][big], 26 mm][druk]
+  // Grubość pod silnikiem i przy nóżce; w druku ramię ma zmienną wysokość.
+  let seat_t = [arm_t, 12 mm][druk]
+  let leg_t = [arm_t, 21 mm][druk]
+  let neck_w = 2.2 mm * cali
+  let root_h = [16.5 mm, 22 mm][druk] + n * 1 mm
+  // Nóżka większego drona jest grubsza i szersza, bo dźwiga cięższy dron na dłuższym ramieniu siły.
+  let foot_x = 16 mm + n * 1.6 mm
+  let foot_flange = 6 mm + n * 0.4 mm
+  let bolt_r = 50 mm + n * 2.5 mm
+  let bolt_c = 7.5 mm + n * 0.8 mm
+  let plate_t = [[3 mm, 4 mm][big] + basalt * 1 mm, 6 mm][druk]
+  let top_t = [3 mm, 5 mm][druk]
+  let half_l = 88 mm + n * 5 mm
+  let post_h = 30 mm
+  let post_x = 22 mm
+  let post_y = 24 mm + (root_h + 4.5 mm) / sqrt(0.5)
+  let strap_y = 29 mm + n * 1 mm
+  // Silnik: 31xx do 12 cali, większy powyżej.
+  let pcd = [19 mm, 25 mm][big]
+  let motor_screw = [3 mm, 4 mm][big]
+  let motor_od = [38 mm, 49 mm][big]
+  let motor_h = [34 mm, 40 mm][big]
+  let pad_d = pcd + 17 mm
+  // Pakiet rośnie razem ze śmigłem.
+  let pack_l = 155 mm + n * 8 mm
+  let pack_w = 50 mm + n * 1 mm
+  let pack_h = 50 mm + n * 2 mm
+  let main_top = 2 * plate_t + arm_t
+  let deck = main_top + post_h + top_t
+  let q = sqrt(0.5)
+
+  use bottom = part("bottom_plate.part", copies: 1 * (1 - druk), basalt: basalt, t: plate_t, root_h: root_h, bolt_r: bolt_r, bolt_c: bolt_c)
+  use bottom_druk = part("bottom_plate_print.part", copies: 1 * druk, t: plate_t, root_h: root_h, bolt_r: bolt_r, bolt_c: bolt_c)
+  use arms = part("arm.part", copies: 4 * (1 - druk), basalt: basalt, motor_r: motor_r, t: arm_t, neck_w: neck_w, root_h: root_h, bolt_r: bolt_r, bolt_c: bolt_c, pcd: pcd, motor_screw: [3.2 mm, 4.3 mm][big], pad_d: pad_d, foot_x: foot_x)
+  use arms_druk = part("arm_print.part", copies: 4 * druk)
+  use deck_plate = part("main_plate.part", copies: 1 * (1 - druk), basalt: basalt, t: plate_t, half_l: half_l, post_x: post_x, post_y: post_y, root_h: root_h, bolt_r: bolt_r, bolt_c: bolt_c)
+  use deck_plate_druk = part("main_plate_print.part", copies: 1 * druk, t: plate_t, half_l: half_l, post_x: post_x, post_y: post_y, root_h: root_h, bolt_r: bolt_r, bolt_c: bolt_c)
+  use top = part("top_plate.part", copies: 1 * (1 - druk), basalt: basalt, t: top_t, half_l: half_l, post_x: post_x, post_y: post_y, strap_y: strap_y)
+  use top_druk = part("top_plate_print.part", copies: 1 * druk, t: top_t, half_l: half_l, post_x: post_x, post_y: post_y, strap_y: strap_y)
+  use posts = part("standoff.part", copies: 8, h: post_h)
+  use cheeks = part("cheek.part", copies: 2 * (1 - druk), basalt: basalt, h: post_h, low_t: plate_t, top_t: top_t)
+  use cheeks_druk = part("cheek_print.part", copies: 2 * druk, h: post_h, low_t: plate_t, top_t: top_t)
+  use cradle = part("cradle.part")
+  use camera = part("camera.part")
+  use stack = part("stack.part")
+  use vtx = part("vtx.part")
+  use tail = part("tail_mount.part", post_x: post_x)
+  use antenna = part("antenna.part")
+  use feet = part("foot.part", copies: 4, h: leg_h * cali / 10, t: 18 mm + n * 1.2 mm, bolt_x: foot_x, top_w: 19 mm + n * 1.2 mm, toe_w: 14 mm + n * 0.6 mm, flange_t: foot_flange)
+  use pad = part("battery_pad.part", length: pack_l - 15 mm, width: pack_w - 4 mm, strap_y: strap_y)
+  use battery = part("battery.part", length: pack_l, width: pack_w, h: pack_h)
+  use straps = part("strap.part", copies: 2, pack_w: pack_w, pack_h: pack_h, plate_t: top_t)
+  use motors = part("motor_base.part", copies: 4, od: motor_od, h: motor_h, pcd: pcd, screw: motor_screw)
+  use bells = part("motor_bell.part", copies: 4, od: motor_od, h: motor_h)
+  use props_a = part("propeller.part", copies: 2, dia: prop_d)
+  use props_b = part("propeller.part", copies: 2, dia: prop_d, mirror: yz)
+  use prop_nuts_a = part("nut.part", copies: 2, d: 5 mm)
+  use prop_nuts_b = part("nut.part", copies: 2, d: 5 mm)
+  use arm_screws = part("screw.part", copies: 8, d: 4 mm, length: 5 mm * ceil((main_top + 5.5 mm) / 5 mm))
+  use arm_nuts = part("nut.part", copies: 8, d: 4 mm)
+  use stack_screws = part("screw.part", copies: 4, d: 3 mm, length: 5 mm * ceil((main_top + 20.2 mm) / 5 mm))
+  use stack_nuts = part("nut.part", copies: 4, d: 3 mm)
+  use post_screws = part("screw.part", copies: 8, d: 3 mm, length: 2 mm * ceil((plate_t + 4.9 mm) / 2 mm))
+  use top_screws = part("flat_screw.part", copies: 8, length: [8 mm, 10 mm][druk])
+  use motor_screws = part("screw.part", copies: 16, d: motor_screw, length: seat_t + 4 mm)
+  use foot_screws = part("screw.part", copies: 8, d: 3 mm, length: 5 mm * ceil((leg_t + foot_flange + 4.2 mm) / 5 mm))
+  use foot_nuts = part("nut.part", copies: 8, d: 3 mm)
+  use vtx_screws = part("screw.part", copies: 4, d: 2 mm, length: 2 mm * ceil((plate_t + 2.9 mm) / 2 mm))
+  use camera_screws = part("screw.part", copies: 4, d: 2 mm, length: 8 mm)
+
+  // Konstrukcja ramy.
+  joint arms_in = fixed(bottom.arm_seats, arms.base, same_way: true)
+  joint arms_in_druk = fixed(bottom_druk.arm_seats, arms_druk.base, same_way: true)
+  frame deck_seat = place(origin: [0, 0, plate_t + arm_t], z: [0, 0, 1], x: [1, 0, 0])
+  joint deck_on = fixed(deck_seat, deck_plate.base, same_way: true)
+  joint deck_on_druk = fixed(deck_seat, deck_plate_druk.base, same_way: true)
+  joint posts_on = fixed(deck_plate.post_seats, posts.base, same_way: true)
+  joint posts_on_druk = fixed(deck_plate_druk.post_seats, posts.base, same_way: true)
+  frame top_seat = place(origin: [0, 0, main_top + post_h], z: [0, 0, 1], x: [1, 0, 0])
+  joint top_on = fixed(top_seat, top.base, same_way: true)
+  joint top_on_druk = fixed(top_seat, top_druk.base, same_way: true)
+
+  // Śruby i nakrętki.
+  joint arm_screws_in = fixed(bottom.arm_heads, arm_screws.base, same_way: true)
+  joint arm_screws_in_druk = fixed(bottom_druk.arm_heads, arm_screws.base, same_way: true)
+  joint arm_nuts_on = fixed(deck_plate.arm_nuts, arm_nuts.base, same_way: true)
+  joint arm_nuts_on_druk = fixed(deck_plate_druk.arm_nuts, arm_nuts.base, same_way: true)
+  joint stack_screws_in = fixed(bottom.stack_heads, stack_screws.base, same_way: true)
+  joint stack_screws_in_druk = fixed(bottom_druk.stack_heads, stack_screws.base, same_way: true)
+  joint post_screws_in = fixed(deck_plate.post_heads, post_screws.base, same_way: true)
+  joint post_screws_in_druk = fixed(deck_plate_druk.post_heads, post_screws.base, same_way: true)
+  joint top_screws_in = fixed(top.post_screws, top_screws.base, same_way: true)
+  joint top_screws_in_druk = fixed(top_druk.post_screws, top_screws.base, same_way: true)
+
+  // Elektronika.
+  joint stack_on = fixed(deck_plate.stack_seat, stack.base, same_way: true)
+  joint stack_on_druk = fixed(deck_plate_druk.stack_seat, stack.base, same_way: true)
+  joint stack_nuts_on = fixed(stack.nuts, stack_nuts.base, same_way: true)
+  joint vtx_on = fixed(deck_plate.vtx_seat, vtx.base, same_way: true)
+  joint vtx_on_druk = fixed(deck_plate_druk.vtx_seat, vtx.base, same_way: true)
+  joint vtx_screws_in = fixed(deck_plate.vtx_heads, vtx_screws.base, same_way: true)
+  joint vtx_screws_in_druk = fixed(deck_plate_druk.vtx_heads, vtx_screws.base, same_way: true)
+  frame tail_seat = place(origin: [0, half_l - 6.5 mm, main_top + 14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint tail_on = fixed(tail_seat, tail.base, same_way: true)
+  joint antenna_in = fixed(tail.antenna_seat, antenna.base, same_way: true)
+
+  // Kamera między policzkami.
+  frame cheek_right = place(origin: [12.5 mm, -half_l, main_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame cheek_left = place(origin: [-15.5 mm, -half_l, main_top], z: [0, 0, 1], x: [1, 0, 0])
+  joint cheek_right_on = fixed(cheek_right, cheeks[0].base, same_way: true)
+  joint cheek_right_on_druk = fixed(cheek_right, cheeks_druk[0].base, same_way: true)
+  joint cheek_left_on = fixed(cheek_left, cheeks[1].base, same_way: true)
+  joint cheek_left_on_druk = fixed(cheek_left, cheeks_druk[1].base, same_way: true)
+  let cam_y = -half_l + 10 mm
+  let cam_z = main_top + post_h / 2
+  frame cradle_seat = place(origin: [0, cam_y, cam_z], z: [0, sin(tilt), cos(tilt)], x: [1, 0, 0])
+  joint cradle_on = fixed(cradle_seat, cradle.base, same_way: true)
+  joint camera_on = fixed(cradle.base, camera.base, same_way: true)
+  let lock_y = cam_y + 7 mm * cos(tilt)
+  let lock_z = cam_z - 7 mm * sin(tilt)
+  frame cam_r1 = place(origin: [15.5 mm, cam_y, cam_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame cam_r2 = place(origin: [15.5 mm, lock_y, lock_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame cam_l1 = place(origin: [-15.5 mm, cam_y, cam_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame cam_l2 = place(origin: [-15.5 mm, lock_y, lock_z], z: [-1, 0, 0], x: [0, 1, 0])
+  joint cam_s1 = fixed(cam_r1, camera_screws[0].base, same_way: true)
+  joint cam_s2 = fixed(cam_r2, camera_screws[1].base, same_way: true)
+  joint cam_s3 = fixed(cam_l1, camera_screws[2].base, same_way: true)
+  joint cam_s4 = fixed(cam_l2, camera_screws[3].base, same_way: true)
+
+  // Bateria na górze, dwa paski.
+  frame pad_seat = place(origin: [0, 0, deck], z: [0, 0, 1], x: [1, 0, 0])
+  joint pad_on = fixed(pad_seat, pad.base, same_way: true)
+  frame pack_seat = place(origin: [0, 0, deck + 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint pack_on = fixed(pack_seat, battery.base, same_way: true)
+  frame strap_front = place(origin: [0, -strap_y, deck - top_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame strap_rear = place(origin: [0, strap_y, deck - top_t], z: [0, 0, 1], x: [1, 0, 0])
+  joint strap_1 = fixed(strap_front, straps[0].base, same_way: true)
+  joint strap_2 = fixed(strap_rear, straps[1].base, same_way: true)
+
+  // Napęd: sąsiednie śmigła kręcą się przeciwnie.
+  joint motors_on = fixed(arms.motor_seat, motors.base, same_way: true)
+  joint motors_on_druk = fixed(arms_druk.motor_seat, motors.base, same_way: true)
+  joint spin_1 = revolute(motors[0].base, bells[0].base, same_way: true, at: -25 deg)
+  joint spin_2 = revolute(motors[1].base, bells[1].base, same_way: true, at: -25 deg)
+  joint spin_3 = revolute(motors[2].base, bells[2].base, same_way: true, at: -25 deg)
+  joint spin_4 = revolute(motors[3].base, bells[3].base, same_way: true, at: -25 deg)
+  joint prop_1 = fixed(bells[0].prop_seat, props_a[0].base, same_way: true)
+  joint prop_2 = fixed(bells[1].prop_seat, props_b[0].base, same_way: true)
+  joint prop_3 = fixed(bells[2].prop_seat, props_a[1].base, same_way: true)
+  joint prop_4 = fixed(bells[3].prop_seat, props_b[1].base, same_way: true)
+  joint nuts_a_on = fixed(props_a.nut_seat, prop_nuts_a.base, same_way: true)
+  joint nuts_b_on = fixed(props_b.nut_seat, prop_nuts_b.base, same_way: true)
+  joint motor_screws_in = fixed(arms.motor_screws, motor_screws.base, same_way: true)
+  joint motor_screws_in_druk = fixed(arms_druk.motor_screws, motor_screws.base, same_way: true)
+
+  // Nóżki.
+  joint feet_on = fixed(arms.foot_seat, feet.base, same_way: true)
+  joint feet_on_druk = fixed(arms_druk.foot_seat, feet.base, same_way: true)
+  joint foot_screws_in = fixed(feet.screw_seats, foot_screws.base, same_way: true)
+  joint foot_nuts_on = fixed(arms.foot_nut, foot_nuts.base, same_way: true)
+  joint foot_nuts_on_druk = fixed(arms_druk.foot_nut, foot_nuts.base, same_way: true)
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Uchwyt anteny" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#e8632c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "TPU" (density: 1150 kg/m3)
+  param post_x = 22 mm in 20..26 mm "Słupki od osi"
+  param h = 12 mm in 8..20 mm "Wysokość"
+  // Dwie tuleje wsuwane na tylne słupki i belka między nimi.
+  sketch plan on xy {
+    rings = circle(d: 11 mm, center: [post_x, 0]) + circle(d: 11 mm, center: [-post_x, 0])
+    bar = rect(2 * post_x, 5 mm, center: [0, 3 mm])
+    nose = slot(from: [0, 3 mm], to: [0, 14 mm], width: 13 mm)
+    bores = circle(d: 6.1 mm, center: [post_x, 0]) + circle(d: 6.1 mm, center: [-post_x, 0])
+    outline = round(rings + bar + nose, 2 mm) - bores
+  }
+  body = extrude(plan, h)
+  frame antenna_seat = place(origin: [0, 13 mm, h / 2], z: [0, sin(20 deg), cos(20 deg)], x: [1, 0, 0])
+  // Pochylone gniazdo anteny.
+  sketch bore_plan on antenna_seat { bore = circle(d: 6.2 mm) }
+  bore = cut(bore_plan)
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

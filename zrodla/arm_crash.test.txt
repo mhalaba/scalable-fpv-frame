@@ -1,0 +1,61 @@
+{
+ "title": "Uderzenie od dołu (edited)",
+ "format": "5.160",
+ "target": 1,
+ "body": "arms[0]",
+ "inputs": [
+  "main.prop_in",
+  "main.wersja"
+ ],
+ "partMaterial": "Carbon fiber",
+ "madeFor": {
+  "loads": "source=dxl3t9y2166136261;axis=z;parts=7bffz,4,0 7uqs8,2,0 7w25x,1,0 ae5v9,4,1 bfuwq,1,1 byab4,1,0 cie9w,4,1 czyni,52,12 fvy5j,1,0 gzcab,24,2 h1tgr,8,0 hn77o,1,1 jui1l,1,0 modrc,8,0 p1bpw,2,0 r01y4,1,0 r7baz,1,0 sfd5i,1,0 stak5,1,0 ujupq,1,0 v46oo,3,2 y11jt,4,1;ae5v9:contact=1.8,233,189.8,233 -17.9,17.9,-17.9,17.9 0,8,8,8;bfuwq:contact=1.8,233,1.8,98.7 -17.9,17.9,-17.9,17.9 0,8,8,8;cie9w:contact=1.8,233,147.5,192.5 -17.9,17.9,-9,9 0,8,0,0;czyni:contact=1.8,233,1.8,111.9,118.3,224.6 -17.9,17.9,-17.9,-1.2,4.2,17.9 0,8,0,0.5,8,8;gzcab:contact=1.8,233,150.8,182.8,157.2,189.2 -17.9,17.9,-2.8,-2.8,2.8,2.8 0,8,8,8,8,8;hn77o:contact=1.8,233,1.8,73 -17.9,17.9,-17.9,17.9 0,8,0,0;v46oo:contact=1.8,233,1.8,1.8,17.9,17.9 -17.9,17.9,-17.9,1.8,-1.8,17.9 0,8,0,0,8,8;y11jt:contact=1.8,233,199,231 -17.9,17.9,-16,16 0,8,8,8;hn77o:material=Carbon fiber;bfuwq:material=Carbon fiber;main.prop_in @ main.prop_in:1:10 @ main.prop_in=10;main.wersja @ main.wersja:1:0 @ main.wersja=0;czyni:layout=5100,123.3,-0.9,-0.9,8.4,231.2,35.8,8;#=l7eihl",
+  "touches": "0=1;0:hn77o=1;1=1;1:bfuwq=1;2=1;2:czyni=1",
+  "strength": "formed=;settings=1o5yncp;layers=;figures=2608775826;yield=350",
+  "answer": "source=dxl3t9y2166136261;axis=z;solid=2754319362;strength=1746651203;up=[0,0,1];asked=3232383930;seconds=4",
+  "edges": "hi6go0=x 1.81~60 1.81~233 median max0:23.17 min1:47.85|stack_hole hole [0,0,-1] from [19.97,-1.6,0] to [23.17,1.6,8] 0t7z-lpm3-314-@oi5y|root_bolts hole [0,0,-1] from [47.85,-9.65,0] to [52.15,-5.35,8] 0t7z-m3x4-314-x5q6-@f1bm;2rrnbr=x 1.81~60 1.81~233 median max0:23.17 min1:47.85|stack_hole hole [0,0,-1] from [19.97,-1.6,0] to [23.17,1.6,8] 0t7z-lpm3-314-@oi5y|root_bolts hole [0,0,-1] from [47.85,-9.65,0] to [52.15,-5.35,8] 0t7z-m3x4-314-x5q6-@f1bm"
+ },
+ "partBox": [
+  [1.81,-17.95,0],
+  [233,17.95,8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "Płyta dolna",
+   "faces": [
+    "arm flat [0,0,-1] from [1.81,-17.95,0] to [233,17.95,0] 0t7z-lpm3-70-@q84z"
+   ],
+   "between": {
+    "x": ["1.81 mm","60 mm"]
+   }
+  },
+  {
+   "name": "Płyta główna",
+   "faces": [
+    "arm flat [0,0,1] from [1.81,-17.95,8] to [233,17.95,8] 0t7z-lpm3-70-@gx5y"
+   ],
+   "between": {
+    "x": ["1.81 mm","60 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Uderzenie",
+   "faces": [
+    "motor_holes hole [0,0,-1] from [220.12,5.12,0] to [223.32,8.32,8] 0t7z-seke-314-pm26-xsop-@n816",
+    "motor_holes hole [0,0,-1] from [220.12,-8.32,0] to [223.32,-5.12,8] 0t7z-em1k-314-6htx-jvfm-@v9wz",
+    "motor_holes hole [0,0,-1] from [206.68,5.12,0] to [209.88,8.32,8] 0t7z-bkrc-314-jvfm-6htx-@od6p",
+    "motor_holes hole [0,0,-1] from [206.68,-8.32,0] to [209.88,-5.12,8] 0t7z-lbb2-314-xsop-pm26-@sxf0"
+   ],
+   "force": [0,0,"530 N"],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 3953592206,
+  "setup": "{\"title\":\"Uderzenie od dołu\",\"purpose\":\"may-fail\",\"target\":1,\"partBox\":[[1.81,-17.95,0],[233,17.95,8]],\"partUp\":[0,0,1],\"down\":[0,0,0],\"clamps\":[{\"name\":\"Płyta dolna\",\"faces\":[\"arm flat [0,0,-1] from [1.81,-17.95,0] to [233,17.95,0] 0t7z-lpm3-70-@q84z\"],\"between\":{\"x\":[1.81,60]}},{\"name\":\"Płyta główna\",\"faces\":[\"arm flat [0,0,1] from [1.81,-17.95,8] to [233,17.95,8] 0t7z-lpm3-70-@gx5y\"],\"between\":{\"x\":[1.81,60]}}],\"forces\":[{\"name\":\"Uderzenie\",\"faces\":[\"motor_holes hole [0,0,-1] from [220.12,5.12,0] to [223.32,8.32,8] 0t7z-seke-314-pm26-xsop-@n816\",\"motor_holes hole [0,0,-1] from [220.12,-8.32,0] to [223.32,-5.12,8] 0t7z-em1k-314-6htx-jvfm-@v9wz\",\"motor_holes hole [0,0,-1] from [206.68,5.12,0] to [209.88,8.32,8] 0t7z-bkrc-314-jvfm-6htx-@od6p\",\"motor_holes hole [0,0,-1] from [206.68,-8.32,0] to [209.88,-5.12,8] 0t7z-lbb2-314-xsop-pm26-@sxf0\"],\"newtons\":[0,0,500],\"supports\":false}],\"madeFor\":{\"loads\":\"source=d1bwpqnu2166136261;axis=z;parts=7bffz,4,0 7uqs8,2,0 7w25x,1,0 ae5v9,4,1 bfuwq,1,1 byab4,1,0 cie9w,4,1 czyni,52,12 fvy5j,1,0 gzcab,24,2 h1tgr,8,0 hn77o,1,1 jui1l,1,0 modrc,8,0 p1bpw,2,0 r01y4,1,0 r7baz,1,0 sfd5i,1,0 stak5,1,0 ujupq,1,0 v46oo,3,2 y11jt,4,1;ae5v9:contact=1.8,233,189.8,233 -17.9,17.9,-17.9,17.9 0,8,8,8;bfuwq:contact=1.8,233,1.8,98.7 -17.9,17.9,-17.9,17.9 0,8,8,8;cie9w:contact=1.8,233,147.5,192.5 -17.9,17.9,-8,8 0,8,0,0;czyni:contact=1.8,233,1.8,111.9,118.3,224.6 -17.9,17.9,-17.9,-1.2,4.2,17.9 0,8,0,0.5,8,8;gzcab:contact=1.8,233,150.8,182.8,157.2,189.2 -17.9,17.9,-2.8,-2.8,2.8,2.8 0,8,8,8,8,8;hn77o:contact=1.8,233,1.8,73 -17.9,17.9,-17.9,17.9 0,8,0,0;v46oo:contact=1.8,233,1.8,1.8,17.9,17.9 -17.9,17.9,-17.9,1.8,-1.8,17.9 0,8,0,0,8,8;y11jt:contact=1.8,233,199,231 -17.9,17.9,-16,16 0,8,8,8;hn77o:material=Carbon fiber;bfuwq:material=Carbon fiber;main.prop_in @ main.prop_in:1:10 @ main.prop_in=10;main.wersja @ main.wersja:1:0 @ main.wersja=0;czyni:layout=5100,123.3,-0.9,-0.9,8.4,231.2,35.8,8;#=sp9ac6\",\"touches\":\"0=1;0:hn77o=1;1=1;1:bfuwq=1;2=1;2:czyni=1\",\"edges\":\"hi6go0=x 1.81~60 1.81~233 median max0:23.17 min1:47.85|stack_hole hole [0,0,-1] from [19.97,-1.6,0] to [23.17,1.6,8] 0t7z-lpm3-314-@oi5y|root_bolts hole [0,0,-1] from [47.85,-9.65,0] to [52.15,-5.35,8] 0t7z-m3x4-314-x5q6-@f1bm;2rrnbr=x 1.81~60 1.81~233 median max0:23.17 min1:47.85|stack_hole hole [0,0,-1] from [19.97,-1.6,0] to [23.17,1.6,8] 0t7z-lpm3-314-@oi5y|root_bolts hole [0,0,-1] from [47.85,-9.65,0] to [52.15,-5.35,8] 0t7z-m3x4-314-x5q6-@f1bm\"},\"format\":\"5.160\"}"
+ }
+}
