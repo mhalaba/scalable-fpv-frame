@@ -1,26 +1,22 @@
 # Scalable FPV Drone Frame from 10 to 15 Inches
 
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/) [![Flight-Tested](https://img.shields.io/badge/Flight--tested-10%22%20%26%2013%22-2ea44f.svg)](#which-version-to-choose) [![Website](https://img.shields.io/badge/Docs-halaba.online-f4a623.svg)](https://halaba.online/en/projects/fpv-frame/) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-buycoffee.to%2Fmaha-ff813f.svg)](https://buycoffee.to/maha)
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/) [![Flown](https://img.shields.io/badge/Flown-10%22%20%26%2013%22-2ea44f.svg)](#which-version-to-choose) [![Docs](https://img.shields.io/badge/Docs-halaba.online-f4a623.svg)](https://halaba.online/en/projects/fpv-frame/) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-buycoffee.to%2Fmaha-ff813f.svg)](https://buycoffee.to/maha)
 
-> **Author:** [Matthew Halaba](https://halaba.online/en/) · **Full web documentation (PL / EN / UK / AR):** [halaba.online/en/projects/fpv-frame](https://halaba.online/en/projects/fpv-frame/)
+Author: [Matthew Halaba](https://halaba.online/en/) | Web version (PL / EN / UK / AR): [halaba.online/en/projects/fpv-frame](https://halaba.online/en/projects/fpv-frame/)
 
-A parametric X-layout frame with four separate, replaceable arms where a single master dimension - propeller diameter - recalculates motor wheelbase, arm thickness, plates, fasteners and landing feet.
+An X-layout frame with four separate arms and one driving dimension: propeller diameter. Changing it recalculates wheelbase, arm thickness, plates, bolts and landing feet.
 
-Designed for DIY building, flying and aerial filming. The download package covers carbon-fibre laminate, basalt-fibre laminate and a hobby-only 10-inch 3D-printed version.
+Built for DIY flying and filming. The package includes cutting files for carbon and basalt laminate plus a 10-inch version for a 3D printer.
 
-> [!TIP]
-> **Flight-test status: 10" and 13" versions flown and verified**  
-> The frame has been built and flight-tested in both 10-inch and 13-inch configurations - it flies cleanly and performs very well in practice. The remaining sizes (11", 12" and 15") are derived from the same parametric model and their structural margins are calculation-based; verify hardware fit and structural assumptions before building a new size, and consult a qualified engineer if in doubt.
+**Built and flown: 10" and 13".** The frame flies in both 10" and 13" sizes and handles very well in the air. The other sizes (11", 12" and 15") come from the same parametric model, so their strength numbers are calculated estimates. Check your hardware fit before cutting a new size, and have someone qualified review it if you are unsure.
 
-> [!WARNING]
-> **3D-printed version (PA12-CF) is NOT suitable for professional use**  
-> The 10-inch PA12-CF 3D-printed variant is strictly for hobby, educational, prototyping and gentle recreational flying. It does not provide the stiffness, impact resistance or manufacturing repeatability required for commercial, inspection or operational missions. For serious or professional use, cut the frame from carbon or basalt laminate.
+**3D-printed version (PA12-CF) - not for professional use.** The 10" PA12-CF 3D-printed version is not suitable for professional or commercial work. Keep it strictly for calm hobby flying or quick prototyping. For serious flying, cut the frame from carbon or basalt laminate.
 
-☕ **Found this project useful?** All CAD, DXF, STL, 3MF, STEP files and build documentation are shared free of charge. If this helped you, you can buy me a coffee at **[buycoffee.to/maha](https://buycoffee.to/maha)**.
+All files here are free to download. If this project helped you, you can buy me a coffee at [buycoffee.to/maha](https://buycoffee.to/maha).
 
-![10-inch carbon FPV frame - overview render](zdjecia/calosc.png)
+![10-inch carbon FPV frame](zdjecia/calosc.png)
 
-## Table of Contents
+## Contents
 
 1. [Which version to choose](#which-version-to-choose)
 2. [Dimensions and mass](#dimensions-and-mass)
@@ -40,15 +36,13 @@ Designed for DIY building, flying and aerial filming. The download package cover
 
 ## Which version to choose
 
-Carbon is the lightest and stiffest option with the slimmest arms - the default recommendation for both the flight-tested 10" and 13" builds. Basalt flexes more at the same thickness, so its arms and plates are thicker and the finished aircraft is heavier; however, basalt laminate and its machining dust are electrically non-conductive, whereas carbon dust is conductive.
+Carbon is the lightest option with the thinnest arms. Basalt flexes more at the same thickness, so its arms and plates are thicker and the quad is heavier. The upside of basalt is that it does not conduct electricity, whereas carbon dust can short your electronics.
 
-In real-world flight testing, both the 10" and 13" laminate builds handle very well, offering solid structural stiffness under load, predictable flight characteristics and straightforward field repair thanks to the four separate arms.
+Both the 10" and 13" laminate builds fly well - stiff enough under load, predictable in the air, and quick to fix since all four arms bolt on separately.
 
-> [!WARNING]
-> **Limitations of the 3D-printed version (PA12-CF, 10")**  
-> The PA12-CF printed version exists only in 10 inches and is not suitable for professional applications. It is intended solely for gentle hobby flying or rapid prototyping. Calculations show the printed arm fails under a 500 N impact (safety factor below 1.0), which the 10" carbon arm survives at the limit. FDM prints are also sensitive to layer adhesion, filament moisture and creep under fasteners.
+**3D-printed version (PA12-CF, 10"):** The PA12-CF printed frame only comes in 10 inches and is not suitable for professional use. Calculations show the arm snaps under a 500 N impact that 10" carbon barely survives. On top of that, FDM strength depends heavily on layer bonding, dry filament and nylon creep under bolts.
 
-**Starting recommendation: if this is your first build from this project, start with the flight-tested 10" carbon frame (or 13" carbon for a larger platform).**
+If this is your first build from these files, start with 10" carbon (or 13" carbon if you need a larger carrier).
 
 ## Dimensions and mass
 
@@ -239,9 +233,7 @@ Every laminate build uses a TPU 95A camera cradle, antenna mount and battery pad
 
 ## 3D printing the 10" frame
 
-> [!WARNING]
-> **Notice: hobby and prototyping use only**  
-> The PA12-CF 3D-printed 10" frame is not suitable for professional, commercial or mission-critical operations. Its impact resistance is significantly lower than carbon or basalt laminate, and it should only be used for gentle hobby flying or rapid prototyping.
+**Hobby use only.** The 10" PA12-CF printed frame is not suitable for professional work. Impact strength is much lower than carbon or basalt - treat it as a hobby build or a test rig.
 
 ![3D-printed 10-inch PA12-CF frame render](zdjecia/wersja_drukowana.png)
 
@@ -315,10 +307,9 @@ Ready-to-use files are provided for 10", 11", 12", 13" and 15". Do not uniformly
 
 ![15-inch carbon FPV drone frame render](zdjecia/calosc_15_cali.png)
 
-## Support the project
+## Support
 
-All CAD, DXF files and documentation are shared free of charge. If this helped you, you can buy me a coffee.  
-👉 **[Buy me a coffee on buycoffee.to/maha](https://buycoffee.to/maha)**
+All files are free to download. If this project helped you, you can buy me a coffee: [buycoffee.to/maha](https://buycoffee.to/maha).
 
 ## License and disclaimer
 
