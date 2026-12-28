@@ -4,13 +4,13 @@
 
 > **Author:** [Matthew Halaba](https://halaba.online/en/) · **Full web documentation (PL / EN / UK / AR):** [halaba.online/en/projects/fpv-frame](https://halaba.online/en/projects/fpv-frame/)
 
-A parametric X-layout frame with four separate, replaceable arms where a single master dimension — propeller diameter — recalculates motor wheelbase, arm thickness, plates, fasteners and landing feet.
+A parametric X-layout frame with four separate, replaceable arms where a single master dimension - propeller diameter - recalculates motor wheelbase, arm thickness, plates, fasteners and landing feet.
 
 Designed for DIY building, flying and aerial filming. The download package covers carbon-fibre laminate, basalt-fibre laminate and a hobby-only 10-inch 3D-printed version.
 
 > [!TIP]
 > **Flight-test status: 10" and 13" versions flown and verified**  
-> The frame has been built and flight-tested in both 10-inch and 13-inch configurations — it flies cleanly and performs very well in practice. The remaining sizes (11", 12" and 15") are derived from the same parametric model and their structural margins are calculation-based; verify hardware fit and structural assumptions before building a new size, and consult a qualified engineer if in doubt.
+> The frame has been built and flight-tested in both 10-inch and 13-inch configurations - it flies cleanly and performs very well in practice. The remaining sizes (11", 12" and 15") are derived from the same parametric model and their structural margins are calculation-based; verify hardware fit and structural assumptions before building a new size, and consult a qualified engineer if in doubt.
 
 > [!WARNING]
 > **3D-printed version (PA12-CF) is NOT suitable for professional use**  
@@ -18,7 +18,7 @@ Designed for DIY building, flying and aerial filming. The download package cover
 
 ☕ **Found this project useful?** All CAD, DXF, STL, 3MF, STEP files and build documentation are shared free of charge. If this helped you, you can buy me a coffee at **[buycoffee.to/maha](https://buycoffee.to/maha)**.
 
-![10-inch carbon FPV frame — overview render](zdjecia/calosc.png)
+![10-inch carbon FPV frame - overview render](zdjecia/calosc.png)
 
 ## Table of Contents
 
@@ -40,7 +40,7 @@ Designed for DIY building, flying and aerial filming. The download package cover
 
 ## Which version to choose
 
-Carbon is the lightest and stiffest option with the slimmest arms — the default recommendation for both the flight-tested 10" and 13" builds. Basalt flexes more at the same thickness, so its arms and plates are thicker and the finished aircraft is heavier; however, basalt laminate and its machining dust are electrically non-conductive, whereas carbon dust is conductive.
+Carbon is the lightest and stiffest option with the slimmest arms - the default recommendation for both the flight-tested 10" and 13" builds. Basalt flexes more at the same thickness, so its arms and plates are thicker and the finished aircraft is heavier; however, basalt laminate and its machining dust are electrically non-conductive, whereas carbon dust is conductive.
 
 In real-world flight testing, both the 10" and 13" laminate builds handle very well, offering solid structural stiffness under load, predictable flight characteristics and straightforward field repair thanks to the four separate arms.
 
@@ -66,7 +66,7 @@ Variants marked with a star (★) have been built and flight-tested.
 | Basalt 12" | 515 mm | 12 mm | 4 mm | 3 mm | 72 mm | 3.08 kg |
 | Basalt 13" ★ | 560 mm | 14 mm | 5 mm | 3 mm | 78 mm | 3.61 kg |
 | Basalt 15" | 645 mm | 14 mm | 5 mm | 3 mm | 90 mm | 4.32 kg |
-| 3D Print 10" | 430 mm | 12–33 mm | 6 mm | 5 mm | 60 mm | 2.75 kg |
+| 3D Print 10" | 430 mm | 12-33 mm | 6 mm | 5 mm | 60 mm | 2.75 kg |
 
 All-up weight is calculated with a 900 g battery pack across all sizes. A larger pack will increase takeoff weight accordingly.
 
@@ -76,7 +76,7 @@ All-up weight is calculated with a 900 g battery pack across all sizes. A larger
 
 ## Calculated strength
 
-Numbers in the table represent safety factors — how many times the assumed load each part should withstand according to calculations. Values below 1.00 (highlighted in red) indicate structural failure. Target minimum safety factors are 2.0 at full throttle for laminates (3.0 for 3D print) and 1.5 for landing.
+Numbers in the table represent safety factors - how many times the assumed load each part should withstand according to calculations. Values below 1.00 (highlighted in red) indicate structural failure. Target minimum safety factors are 2.0 at full throttle for laminates (3.0 for 3D print) and 1.5 for landing.
 
 | Version | Full throttle | Bottom impact | Side impact | Single-foot landing |
 | --- | --- | --- | --- | --- |
@@ -104,16 +104,16 @@ Numbers in the table represent safety factors — how many times the assumed loa
 - Basalt: 22 GPa modulus, 280 MPa strength.
 - PA12-CF: 80% of typical carbon-filled nylon values at 45°C.
 
-These are generic engineering values, not sheet-specific manufacturer datasheet figures. Fasteners and threads, plate impact loads, nylon creep under bolt heads, heat near motor mounts and cyclic fatigue were not modelled. Natural vibration modes were estimated analytically — arm resonance near hover RPM is possible in any variant, so balance propellers carefully and enable RPM filtering. Poor layer bonding on a printed foot or arm can cause failure at far lower loads.
+These are generic engineering values, not sheet-specific manufacturer datasheet figures. Fasteners and threads, plate impact loads, nylon creep under bolt heads, heat near motor mounts and cyclic fatigue were not modelled. Natural vibration modes were estimated analytically - arm resonance near hover RPM is possible in any variant, so balance propellers carefully and enable RPM filtering. Poor layer bonding on a printed foot or arm can cause failure at far lower loads.
 
 ## What is in the package
 
-- `dxf/karbon` and `dxf/bazalt` — 1:1 cutting profiles in millimetres. Filenames specify laminate thickness and part quantity.
-- `druk/czesci_tpu_petg` — STL and 3MF files for the printed accessories used on laminate frames, organised by size.
-- `druk/rama_drukowana_10_cali` — complete files for the hobby 10" 3D-printed frame. `komplet-plate` files are pre-arranged for a 200 × 200 mm print bed.
-- `step` — full CAD assemblies in 10" and 15" carbon plus the printed version (compatible with FreeCAD and other CAD tools).
-- `zrodla` — editable parametric source files for parts and assemblies.
-- `dane.json` — complete dimensions, fasteners, masses and calculation outputs for all 11 variants.
+- `dxf/karbon` and `dxf/bazalt` - 1:1 cutting profiles in millimetres. Filenames specify laminate thickness and part quantity.
+- `druk/czesci_tpu_petg` - STL and 3MF files for the printed accessories used on laminate frames, organised by size.
+- `druk/rama_drukowana_10_cali` - complete files for the hobby 10" 3D-printed frame. `komplet-plate` files are pre-arranged for a 200 × 200 mm print bed.
+- `step` - full CAD assemblies in 10" and 15" carbon plus the printed version (compatible with FreeCAD and other CAD tools).
+- `zrodla` - editable parametric source files for parts and assemblies.
+- `dane.json` - complete dimensions, fasteners, masses and calculation outputs for all 11 variants.
 
 ## Bill of materials
 
@@ -140,7 +140,7 @@ You will also need:
 
 Select motor, KV rating and propeller together using the manufacturer's 6S thrust table. Do not exceed the single-motor thrust assumed in the calculations.
 
-The battery lead and connector must safely carry full aircraft current. For 10", use at least XT90 and 10 AWG wire. For 13"–15", use a larger anti-spark connector (such as AS150) and 8 AWG wire or heavier. For 11"–12", calculate peak current and size up when in doubt. Sustained full throttle can exceed even large connectors, so configure a current limit in the ESC matching the weakest link (battery, connector, wire or ESC).
+The battery lead and connector must safely carry full aircraft current. For 10", use at least XT90 and 10 AWG wire. For 13"-15", use a larger anti-spark connector (such as AS150) and 8 AWG wire or heavier. For 11"-12", calculate peak current and size up when in doubt. Sustained full throttle can exceed even large connectors, so configure a current limit in the ESC matching the weakest link (battery, connector, wire or ESC).
 
 ### Laminate frame materials
 
@@ -189,7 +189,7 @@ Basalt and 3D-printed (10") versions:
 
 All builds also require: 8× M4 locknuts, 12× M3 locknuts, 4× M5 prop nuts and 8× M3 × 30 mm standoffs (6 mm OD). For the 3D-printed version, add 16× M4 and 44× M3 steel washers (0.5 mm thick).
 
-Motor screws should engage roughly 4 mm of thread. Never install longer screws, as they can pierce motor windings. Sizes 13" and up call for M4 × 18 — if unavailable, shorten M4 × 20 bolts.
+Motor screws should engage roughly 4 mm of thread. Never install longer screws, as they can pierce motor windings. Sizes 13" and up call for M4 × 18 - if unavailable, shorten M4 × 20 bolts.
 
 ### Tools and personal protection
 
@@ -203,9 +203,9 @@ Motor screws should engage roughly 4 mm of thread. Never install longer screws, 
 
 ## Before you cut
 
-Measure the actual bolt patterns of your motors, electronics stack, camera and VTX with calipers before ordering cuts. The model assumes Ø 19 mm motor mounts up to 12" and Ø 25 mm from 13" up. Manufacturers vary — check your hardware against the DXF files before paying for machining.
+Measure the actual bolt patterns of your motors, electronics stack, camera and VTX with calipers before ordering cuts. The model assumes Ø 19 mm motor mounts up to 12" and Ø 25 mm from 13" up. Manufacturers vary - check your hardware against the DXF files before paying for machining.
 
-Composite machining dust irritates lungs and skin, and carbon dust is electrically conductive and can short electronics. Wear an FFP3 respirator, sealed goggles and gloves, and use active extraction at the cutter. Collect dust wet or with a HEPA vacuum — never blow it away with compressed air.
+Composite machining dust irritates lungs and skin, and carbon dust is electrically conductive and can short electronics. Wear an FFP3 respirator, sealed goggles and gloves, and use active extraction at the cutter. Collect dust wet or with a HEPA vacuum - never blow it away with compressed air.
 
 ## Cutting the laminate frame
 
@@ -219,11 +219,11 @@ Sheet footprint required for each part:
 | Top plate | 1 | 57 × 176 mm | 57 × 186 mm | 57 × 196 mm | 57 × 206 mm | 57 × 226 mm |
 | Camera side plate | 2 | 42 × 36 mm | 42 × 36 mm | 42 × 36 mm | 42 × 37 mm | 42 × 37 mm |
 
-Use a 2 mm end mill for the plates and camera side plates. Arms are 8–14 mm thick, so cut their outline with a larger cutter whose flute length exceeds sheet thickness, or use waterjet cutting. Always drill arm holes.
+Use a 2 mm end mill for the plates and camera side plates. Arms are 8-14 mm thick, so cut their outline with a larger cutter whose flute length exceeds sheet thickness, or use waterjet cutting. Always drill arm holes.
 
 ### 1. Cut the laminate parts
 
-Orient fibres along and across the arms. Bond the sheet fully to the spoilboard and cut in shallow passes. DXF profiles do not include cutter-diameter compensation — configure tool offsets in your CAM software.
+Orient fibres along and across the arms. Bond the sheet fully to the spoilboard and cut in shallow passes. DXF profiles do not include cutter-diameter compensation - configure tool offsets in your CAM software.
 
 ### 2. Drill holes to size
 
@@ -235,7 +235,7 @@ Wet-sand all edges on both sides with 400-grit paper. Round battery strap slots 
 
 ## Printing TPU and PETG parts
 
-Every laminate build uses a TPU 95A camera cradle, antenna mount and battery pad, plus four PETG landing feet. Perimeters and infill match the table below. Print the feet on their side — as oriented in the file — so layers run lengthwise.
+Every laminate build uses a TPU 95A camera cradle, antenna mount and battery pad, plus four PETG landing feet. Perimeters and infill match the table below. Print the feet on their side - as oriented in the file - so layers run lengthwise.
 
 ## 3D printing the 10" frame
 
@@ -259,7 +259,7 @@ Every laminate build uses a TPU 95A camera cradle, antenna mount and battery pad
 
 The complete printed frame uses 928 g of PA12-CF, 31 g of TPU 95A and 105 g of PETG. Buy two 1 kg spools of PA12-CF so you have enough for a spare arm.
 
-1. Dry PA12-CF for 12 hours at 80°C (or per the manufacturer's datasheet). Print directly from a filament dryer — damp nylon loses significant strength.
+1. Dry PA12-CF for 12 hours at 80°C (or per the manufacturer's datasheet). Print directly from a filament dryer - damp nylon loses significant strength.
 2. Set nozzle, bed and chamber temperatures strictly per your filament datasheet.
 3. Print one test arm flat on the bed, bottom down, without supports, rotated 45° (172 × 172 mm diagonal footprint).
 4. Check M3 and M4 bolt fit and inspect layer adhesion. Discard any arm with visible delamination.
@@ -273,23 +273,23 @@ Threads must protrude through every locknut. If washers make a bolt too short, s
 
 ![Exploded assembly view of the FPV frame](zdjecia/rozlozony.png)
 
-1. **Install standoffs on the main plate** — Fasten M3 screws from below the main plate with a drop of medium threadlocker.
-2. **Mount the video transmitter (VTX)** — Use M2 screws from below and tighten gently. Never power a VTX without an antenna attached.
-3. **Assemble the camera module** — Slide the camera into the TPU cradle and attach the side plates. Leave M2 screws slightly loose for angle adjustment.
-4. **Seat camera side plates into the main plate** — Insert tabs into the front slots. If tight, sand the tab lightly rather than widening the slot.
-5. **Arrange arms on the bottom plate** — The central wedges must meet cleanly in the middle with no gaps.
-6. **Place the main plate over the arms** — Camera facing forward; align all mounting holes coaxially.
-7. **Fasten arms with eight M4 bolts** — Insert the four long M3 stack bolts from below at the same time. Tighten M4 bolts in a cross pattern until arms have zero play — stop if the laminate begins to crush.
-8. **Attach landing feet** — Angle feet outward toward the motors. Install two M3 bolts from below with locknuts on top of the arms.
-9. **Mount motors** — Route wires inward. Apply threadlocker to every bolt. Screws should engage roughly 4 mm of thread — verify thread depth and use a multimeter to confirm zero continuity between phase wires and mounting bolts. Never use a longer screw.
-10. **Install the electronics stack** — ESC on bottom, flight controller on top. Soft-mount grommets should compress lightly, never crush. No PCB or solder joint may touch conductive carbon.
-11. **Solder motors and power lead** — Solder motor leads to the corner ESC pads and tape them neatly along the arms. Solder the battery lead and low-ESR capacitor observing polarity, sleeve the lead and zip-tie it to a rear standoff. Wire camera, VTX and receiver per your FC diagram.
-12. **Install antenna mount and antenna** — Slide the TPU mount onto the rear standoffs, press-fit the antenna and connect it to the VTX.
-13. **First power-up — props off** — Connect the battery through a smoke stopper. In the configurator, verify gyro orientation, receiver channels and failsafe. Motor rotation (viewed from above): front-right and rear-left CCW, front-left and rear-right CW. Set a current limit for the weakest link in the power chain, then disconnect the battery.
-14. **Install the top plate** — Engage the camera side-plate tabs into the top plate slots. Countersunk M3 heads must sit flush so they cannot damage the battery. Set camera tilt and tighten M2 screws.
-15. **Apply the battery pad** — Stick the TPU pad grooves-up, aligning cutouts with the battery strap slots.
-16. **Strap the battery with two straps** — Route straps through the slots beneath the top plate and centre the pack for level CG. The battery must not budge when pulled firmly by hand. Secure the power lead, balance plug and strap tails well clear of propellers.
-17. **Install propellers only at the flying site** — Mount props only with the battery disconnected, matching rotation direction. Spin each prop by hand to confirm clearance from wires and straps. Clear bystanders, verify disarm switch and zero throttle, then connect the battery.
+1. **Install standoffs on the main plate** - Fasten M3 screws from below the main plate with a drop of medium threadlocker.
+2. **Mount the video transmitter (VTX)** - Use M2 screws from below and tighten gently. Never power a VTX without an antenna attached.
+3. **Assemble the camera module** - Slide the camera into the TPU cradle and attach the side plates. Leave M2 screws slightly loose for angle adjustment.
+4. **Seat camera side plates into the main plate** - Insert tabs into the front slots. If tight, sand the tab lightly rather than widening the slot.
+5. **Arrange arms on the bottom plate** - The central wedges must meet cleanly in the middle with no gaps.
+6. **Place the main plate over the arms** - Camera facing forward; align all mounting holes coaxially.
+7. **Fasten arms with eight M4 bolts** - Insert the four long M3 stack bolts from below at the same time. Tighten M4 bolts in a cross pattern until arms have zero play - stop if the laminate begins to crush.
+8. **Attach landing feet** - Angle feet outward toward the motors. Install two M3 bolts from below with locknuts on top of the arms.
+9. **Mount motors** - Route wires inward. Apply threadlocker to every bolt. Screws should engage roughly 4 mm of thread - verify thread depth and use a multimeter to confirm zero continuity between phase wires and mounting bolts. Never use a longer screw.
+10. **Install the electronics stack** - ESC on bottom, flight controller on top. Soft-mount grommets should compress lightly, never crush. No PCB or solder joint may touch conductive carbon.
+11. **Solder motors and power lead** - Solder motor leads to the corner ESC pads and tape them neatly along the arms. Solder the battery lead and low-ESR capacitor observing polarity, sleeve the lead and zip-tie it to a rear standoff. Wire camera, VTX and receiver per your FC diagram.
+12. **Install antenna mount and antenna** - Slide the TPU mount onto the rear standoffs, press-fit the antenna and connect it to the VTX.
+13. **First power-up - props off** - Connect the battery through a smoke stopper. In the configurator, verify gyro orientation, receiver channels and failsafe. Motor rotation (viewed from above): front-right and rear-left CCW, front-left and rear-right CW. Set a current limit for the weakest link in the power chain, then disconnect the battery.
+14. **Install the top plate** - Engage the camera side-plate tabs into the top plate slots. Countersunk M3 heads must sit flush so they cannot damage the battery. Set camera tilt and tighten M2 screws.
+15. **Apply the battery pad** - Stick the TPU pad grooves-up, aligning cutouts with the battery strap slots.
+16. **Strap the battery with two straps** - Route straps through the slots beneath the top plate and centre the pack for level CG. The battery must not budge when pulled firmly by hand. Secure the power lead, balance plug and strap tails well clear of propellers.
+17. **Install propellers only at the flying site** - Mount props only with the battery disconnected, matching rotation direction. Spin each prop by hand to confirm clearance from wires and straps. Clear bystanders, verify disarm switch and zero throttle, then connect the battery.
 
 ## Battery safety
 
@@ -297,21 +297,21 @@ Charge LiPo/Li-Ion packs only under supervision, using a balance charger away fr
 
 ## First flight and inspections
 
-Start with two minutes of calm, low hover well away from people and obstacles. Land, disconnect the battery and check motor temperatures, bolt tightness and landing feet. On the hobby 3D-printed build, inspect motor mounts carefully — if the plastic feels hot or soft, stop flying immediately.
+Start with two minutes of calm, low hover well away from people and obstacles. Land, disconnect the battery and check motor temperatures, bolt tightness and landing feet. On the hobby 3D-printed build, inspect motor mounts carefully - if the plastic feels hot or soft, stop flying immediately.
 
 Before every flight, check fasteners and inspect the main plate edges for cracks. On the printed version, replace an arm after any hard impact even if it looks intact. On laminate frames, check edges closely and replace any delaminated arm before flying again.
 
 ## Aviation regulations
 
-Takeoff mass exceeds 250 g, so in Poland and the EU you must register as a UAS operator and hold third-party liability insurance. Privately built aircraft of this weight fly in the Open Category (subcategory A3), well clear of uninvolved people and residential/urban areas, up to 120 m AGL. Flying with FPV goggles requires a visual observer maintaining VLOS. Regulatory summary as of December 2026 — always check current rules with your national aviation authority before flying.
+Takeoff mass exceeds 250 g, so in Poland and the EU you must register as a UAS operator and hold third-party liability insurance. Privately built aircraft of this weight fly in the Open Category (subcategory A3), well clear of uninvolved people and residential/urban areas, up to 120 m AGL. Flying with FPV goggles requires a visual observer maintaining VLOS. Regulatory summary as of December 2026 - always check current rules with your national aviation authority before flying.
 
-- [Civil Aviation Authority of Poland (ULC) — Drones](https://ulc.gov.pl/drony)
-- [EASA — Open Category regulations](https://www.easa.europa.eu/en/node/119320)
+- [Civil Aviation Authority of Poland (ULC) - Drones](https://ulc.gov.pl/drony)
+- [EASA - Open Category regulations](https://www.easa.europa.eu/en/node/119320)
 - [Operator registration (drony.gov.pl)](https://drony.gov.pl)
 
 ## Scaling the design
 
-Ready-to-use files are provided for 10", 11", 12", 13" and 15". Do not uniformly scale DXF or STL files in a slicer or CAD tool — doing so will distort hole diameters and plate thicknesses. To generate another size (such as 14"), modify the propeller diameter parameter in the source files and verify structural strength before cutting.
+Ready-to-use files are provided for 10", 11", 12", 13" and 15". Do not uniformly scale DXF or STL files in a slicer or CAD tool - doing so will distort hole diameters and plate thicknesses. To generate another size (such as 14"), modify the propeller diameter parameter in the source files and verify structural strength before cutting.
 
 ![15-inch carbon FPV drone frame render](zdjecia/calosc_15_cali.png)
 
@@ -326,4 +326,4 @@ All CAD, DXF files and documentation are shared free of charge. If this helped y
 
 Released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may download, build, adapt and redistribute the files for non-commercial purposes provided you credit the author, link to the license, indicate changes and share derivatives under the same license.
 
-All files are provided strictly without warranty — you build and fly at your own risk. The full license text is included in `LICENCJA.txt` inside the ZIP archive.
+All files are provided strictly without warranty - you build and fly at your own risk. The full license text is included in `LICENCJA.txt` inside the ZIP archive.
